@@ -1,24 +1,24 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Talão do rifeiro</title>
-<meta name="claude:search" content="Aplicativo de controle de rifa para quem organiza. O rifeiro marca os números vendidos, anota cliente e pagamento, manda cobrança pronta no WhatsApp com Pix e gera a foto atualizada dos números disponíveis. Visual de talão de rifa em papel rosa e tinta azul. Também: controle de rifa, cartela, sorteio, bilhetes.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:search" content="Aplicativo de controle de rifa para vários rifeiros. O administrador cadastra cada rifeiro, com vencimento de acesso, e cada um cuida só das próprias rifas. O rifeiro marca os números vendidos, anota cliente e pagamento, manda cobrança pronta no WhatsApp com Pix e gera a foto dos números disponíveis. Visual de talão de rifa em papel rosa e tinta azul. Também: controle de rifa, cartela, sorteio, bilhetes.">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <meta name="theme-color" content="#ffb3c4">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#11132f);--ink:light-dark(#1b1f78,#eef0ff);--soft:light-dark(#5a5d8f,#b3b7e0);--band:light-dark(#ffb3c4,#56203a);--line:light-dark(#c9cbe6,#3a3e73);--pago:light-dark(#1b1f78,#8f9bff);--pagoT:light-dark(#fff,#11132f);--deve:#ffd60a;--deveT:#1b1f78;--field:light-dark(#fff,#1a1d45);--red:light-dark(#c4122f,#ff8a9c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}html:has(dialog[open]){overflow:hidden}html{scroll-padding-top:120px}
 h1,h2,h3,p{margin:0}h1,h2,h3,.n{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05}
-h1{font-size:34px;overflow-wrap:anywhere}h2{font-size:27px}h3{font-size:21px}
+h1{font-size:clamp(25px,6.6vw,34px);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}h2{font-size:27px}h3{font-size:21px}
 .w{max-width:900px;margin:auto;padding-inline:16px}
-header{background:var(--band);padding-block:16px 18px}
-header .top{display:flex;justify-content:space-between;gap:12px;align-items:start}
-.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
-.figs b{display:block;font:700 clamp(23px,7vw,34px)/1.05 "Barlow Condensed",sans-serif}
+header{background:var(--band);padding-block:12px 14px}
+header .top{display:flex;justify-content:space-between;gap:12px;align-items:center}header .top button{flex:none;min-height:44px;padding:6px 12px}.volta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;font-weight:600}
+.figs{display:flex;justify-content:space-between;gap:10px;margin-top:10px}.figs div{flex:none}
+.figs b{display:block;white-space:nowrap;font:700 clamp(20px,6vw,34px)/1.05 "Barlow Condensed",sans-serif}
 .figs span,.s{font-size:14px}.s{color:var(--soft)}
-.bar{display:flex;height:12px;margin-top:12px;background:var(--bg);border-radius:3px;overflow:hidden}.bar i{display:block}
+.bar{display:flex;height:10px;margin-top:10px;background:var(--bg);border-radius:3px;overflow:hidden}.bar i{display:block}
 main{padding-block:18px}
 button,.btn,input,select,textarea{font:inherit;color:inherit}
 button,.btn{min-height:46px;padding:9px 16px;border:2px solid var(--ink);border-radius:6px;background:none;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
@@ -30,42 +30,41 @@ input,select,textarea{display:block;width:100%;min-height:48px;margin-top:4px;pa
 textarea{min-height:210px;line-height:1.4}
 label.ck{display:flex;align-items:center;gap:10px;min-height:46px}.ck input{width:24px;min-height:24px;height:24px;margin:0;accent-color:var(--ink)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;align-items:end}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;margin-top:14px}
+#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:14px}
 #grid button{min-height:52px;padding:2px;border:2px solid var(--line);font:700 24px/1 "Barlow Condensed",sans-serif;flex-direction:column}
-#grid small{font:600 13px/1.1 Barlow,sans-serif;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:clip}
+#grid small{font:600 13px/1.1 Barlow,sans-serif;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}@media(min-width:560px){#grid{grid-template-columns:repeat(10,minmax(0,1fr))}}@media(max-width:359px){.two{grid-template-columns:minmax(0,1fr)}}
 #grid .deve{background:var(--deve);color:var(--deveT);border-color:var(--deve)}
 #grid .pago{background:var(--pago);color:var(--pagoT);border-color:var(--pago)}
 #grid [aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
-nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:2px solid var(--ink);z-index:2;padding-bottom:env(safe-area-inset-bottom,0)}
-nav div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0}
-nav button{border:0;border-radius:0;min-height:58px;padding:4px}nav [aria-current=page]{background:var(--ink);color:var(--bg)}
-#pick{position:fixed;inset:auto 0 60px;background:var(--deve);color:var(--deveT);z-index:2}
-#pick .w{display:flex;align-items:center;gap:10px;padding-block:10px}#pick p{flex:1;font-weight:700}#pick button{border-color:var(--deveT)}#pick .p{background:var(--deveT);color:#fff}
-.cli{border-bottom:1px solid var(--line);padding:14px 0}.cli .hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+#topo{position:sticky;top:0;z-index:2;background:var(--bg)}
+nav{border-bottom:2px solid var(--ink)}nav div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav button{border:0;border-radius:0;min-height:50px;padding:4px}nav [aria-current=page]{background:var(--ink);color:var(--bg)}
+#pick{border-bottom:1px solid var(--line)}#pick.on{background:var(--deve);color:var(--deveT)}button:disabled{opacity:.35;cursor:default}
+#pick .w{display:flex;align-items:center;gap:10px;padding-block:8px}#pick p{flex:1;font-weight:700;line-height:1.2}#pick.on button{border-color:var(--deveT)}#pick.on .p{background:var(--deveT);color:#fff}
+.cli{border-bottom:1px solid var(--line);padding:14px 0}.cli .hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}.cli h3{overflow-wrap:anywhere}.tag{flex:none}
 .tag{white-space:nowrap;font-weight:700;padding:1px 9px;border-radius:4px;font-size:14px}.tag.deve{background:var(--deve);color:var(--deveT)}.tag.pago{background:var(--pago);color:var(--pagoT)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-dialog{width:min(560px,100%);max-width:none;max-height:92dvh;margin:auto auto 0;border:0;border-radius:14px 14px 0 0;background:var(--bg);color:var(--ink);padding:20px 16px 24px;overflow:auto}
+dialog{width:min(560px,calc(100% - 16px));max-width:none;max-height:calc(100dvh - 16px);margin:8px auto auto;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:20px 16px 28px;overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:#0b0d2bb3}
 @media(min-width:700px){dialog{margin:auto;border-radius:14px;padding:24px}}
-dialog .hd{display:flex;justify-content:space-between;gap:12px;align-items:start}
+dialog form>.hd{display:flex;justify-content:space-between;gap:12px;align-items:center;position:sticky;top:-20px;margin:-20px -16px 0;padding:14px 16px 10px;background:var(--bg);z-index:1}dialog .hd h2{overflow-wrap:anywhere}dialog .hd button{flex:none}@media(min-width:700px){dialog form>.hd{top:-24px;margin:-24px -24px 0;padding:18px 24px 10px}}.nb{white-space:nowrap}.entra{max-width:420px;margin:auto}#pend{background:var(--deve);color:var(--deveT);font-weight:700;padding:8px 0}.logo{display:block;max-width:120px;max-height:120px;margin-top:10px}
 .err{color:var(--red);font-weight:700;margin-top:10px}.err:empty{display:none}
 .foto{display:block;width:100%;height:auto;margin-top:14px;border-radius:6px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--field);border:2px solid var(--line);border-radius:6px;padding:12px;margin:12px 0 0}
-#toast{position:fixed;inset:auto 16px 74px;width:auto;max-width:560px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;z-index:9}
+#toast{position:fixed;inset:10px 16px auto;width:auto;max-width:560px;height:fit-content;margin:0 auto;box-shadow:0 4px 18px #0005;background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;z-index:9}
 #toast:not(:popover-open){display:none}#toast button{border-color:currentColor}
 section+section{margin-top:28px;padding-top:22px;border-top:2px solid var(--ink)}
 [hidden]{display:none!important}
 </style></head><body>
-<header><div class="w" id="head"><h1>Talão do rifeiro</h1></div></header>
-<main class="w" id="main"><p>Abrindo suas rifas…</p></main>
-<div id="pick" hidden></div>
-<nav hidden id="nav"><div class="w"><button data-a="tab" data-v="numeros">Números</button><button data-a="tab" data-v="clientes">Clientes</button><button data-a="tab" data-v="foto">Foto</button><button data-a="tab" data-v="rifa">Rifa</button></div></nav>
+<div id="pend" role="status" hidden><div class="w"></div></div><header><div class="w" id="head"><h1>Talão do rifeiro</h1></div></header>
+<div id="topo"><nav hidden id="nav"><div class="w"><button data-a="tab" data-v="numeros">Números</button><button data-a="tab" data-v="clientes">Clientes</button><button data-a="tab" data-v="foto">Foto</button><button data-a="tab" data-v="rifa">Ajustes</button></div></nav><div id="pick" role="status" hidden></div></div>
+<main class="w" id="main"><p>Abrindo…</p></main>
 <dialog id="dlg"></dialog><div id="toast" popover="manual" role="status"></div>
 <script>
 {
 const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const brl=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}).replace(/\u00a0/g,' ');
+const brl=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const cents=s=>{s=String(s).replace(/[^\d.,]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return Math.round(parseFloat(s)*100)||0};
 const dbr=d=>d?d.split('-').reverse().join('/'):'';
 const dig=s=>String(s??'').replace(/\D/g,'');
@@ -83,40 +82,75 @@ Quando pagar, me manda o comprovante aqui que eu já confirmo seus números.`;
 const TIPOS={telefone:'telefone',cpf:'CPF',cnpj:'CNPJ',email:'e-mail',aleatoria:'chave aleatória'};
 
 /* ---------- dados: cada rifa é um documento; cfg guarda Pix e mensagem ---------- */
-const docs={};let col=null,ready=false,aviso='';
-const LS='talao:';
-const fila={};
-function gravar(id){
-  if(!col){try{docs[id]?localStorage.setItem(LS+id,JSON.stringify(docs[id])):localStorage.removeItem(LS+id)}catch{toast('Não consegui salvar neste aparelho.')}return}
-  const f=fila[id]??={};f.sujo=true;if(f.on)return;f.on=true;
-  (async()=>{while(f.sujo){f.sujo=false;
-    const vai=()=>docs[id]?col.doc(id).set(JSON.parse(JSON.stringify(docs[id]))):col.doc(id).delete();
-    try{await vai()}catch(x){try{if(x?.code!=='unavailable')throw x;await new Promise(r=>setTimeout(r,900));await vai()}catch{toast('Não salvou. Confira a internet e tente de novo.')}}
-  }f.on=false})();
-}
-async function abrir(){
-  const c=window.claude;
-  if(c?.use){
-    const [db,u]=await Promise.all([c.use('db'),c.use('user')]).catch(()=>[]);
-    const id=await u?.id?.();
-    if(db&&id){
-      col=db.collection('data/users/'+id);
-      const t=setTimeout(()=>{if(!ready)$('main').innerHTML='<p>Ainda sem resposta. Confira a internet; suas rifas aparecem assim que conectar.</p>'},10000);
-      col.onSnapshot(s=>{
-        if(s.metadata.fromCache&&!ready)return;
-        const vivos=new Set;
-        for(const d of s.docs){vivos.add(d.id);if(!fila[d.id]?.on)docs[d.id]=JSON.parse(JSON.stringify(d.data()))}
-        if(!s.metadata.fromCache)for(const k in docs)if(!vivos.has(k)&&!fila[k]?.on)delete docs[k];
-        clearTimeout(t);pronto();
-      },()=>{clearTimeout(t);$('main').innerHTML='<p>A conexão com seus dados caiu. Feche e abra o aplicativo de novo.</p>';$('nav').hidden=true;$('pick').hidden=true});
-      return}
-    aviso='Seus dados estão salvos só neste aparelho. Faça uma cópia na aba Rifa.';
-  }
-  try{for(const k of Object.keys(localStorage))if(k.startsWith(LS))docs[k.slice(LS.length)]=JSON.parse(localStorage[k])}catch{}
-  addEventListener('storage',x=>{if(x.key?.startsWith(LS)){const k=x.key.slice(LS.length);x.newValue?docs[k]=JSON.parse(x.newValue):delete docs[k];render()}});
-  pronto();
-}
-const cfg=()=>docs.cfg??={pix:null,msg:MSG};
+let docs={},vers={},B=null,eu=null,tela='abrindo',ready=false,vendo=null;
+const vazio=()=>{docs={};vers={};ready=false};
+const clone=x=>JSON.parse(JSON.stringify(x));
+let fila={};
+const gravar=id=>B.gravar(id);
+const hoje=(d=new Date)=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const mais30=v=>{const b=v&&v>hoje()?v:hoje(),[a,m,d]=b.split('-').map(Number);return hoje(new Date(a,m-1,d+30))};
+function aviso(t){$('pend').hidden=!t;$('pend').firstChild.textContent=t||''}
+
+/* ---------- hospedado: servidor com login ---------- */
+const api=async(m,u,b)=>{let r;try{r=await fetch('api/'+u,{method:m,headers:b?{'content-type':'application/json'}:{},body:b&&JSON.stringify(b),cache:'no-store'})}catch{throw{rede:1,msg:'Sem conexão. Confira a internet e tente de novo.'}}
+  const j=await r.json().catch(()=>({}));if(!r.ok){if(j.sair&&eu)sairTela(r.status===403?j.erro:'Entre de novo.');throw{status:r.status,rede:r.status>=502,msg:j.erro||'Não deu certo. Tente de novo.'}}return j};
+function sairTela(m){eu=null;fecha();vazio();fila={};aviso('');Object.assign(st,{rid:null,tab:'numeros',sel:[],busca:''});tela='login';render();if(m)$('err').textContent=m}
+const LS=k=>'talao:'+eu.id+':'+k;
+const guarda=()=>{if(!eu)return;const p={};for(const[id,x]of Object.entries(fila))if(x.sujo||x.on)p[id]={dados:docs[id]||null,ver:vers[id]||0};const n=Object.keys(p).length;try{n?localStorage.setItem(LS('pend'),JSON.stringify(p)):localStorage.removeItem(LS('pend'))}catch{}return n};
+const Servidor={login:true,rev:-1,mex:0,
+  async iniciar(){try{await this.entrou(await api('GET','eu'))}catch(x){if(x.rede){tela='semrede';render();setTimeout(()=>tela==='semrede'&&this.iniciar(),5000)}else{const m=x.status===403&&x.msg;tela='login';render();if(m)$('err').textContent=m}}},
+  async entrou(u){eu=u;vazio();fila={};this.rev=-1;tela=u.trocar?'senha':u.papel==='admin'?'admin':'app';
+    if(tela==='admin'){await carregaRifeiros()}
+    if(tela==='app'){try{st.rid=localStorage.getItem(LS('rid'));}catch{}
+      let p={};try{p=JSON.parse(localStorage.getItem(LS('pend')))||{}}catch{}
+      await this.puxar();
+      for(const[id,x]of Object.entries(p)){if((vers[id]||0)!==x.ver){toast('Uma mudança feita sem internet não entrou, porque outro aparelho mexeu na mesma rifa.');continue}x.dados?docs[id]=x.dados:delete docs[id];this.gravar(id)}
+      ready=true;guarda()}
+    render()},
+  async puxar(){const quem=eu.id,m=this.mex,j=await api('GET','docs?rev='+this.rev);if(eu?.id!==quem||j.igual||m!==this.mex)return false;
+    if(Object.values(fila).some(x=>x.on||x.sujo))return false;
+    this.rev=j.rev;docs={};vers={};for(const d of j.docs){docs[d.id]=d.dados;vers[d.id]=d.ver}return true},
+  gravar(id){this.mex++;const f=fila[id]??={};f.sujo=true;guarda();if(!f.on)this.envia(id,f)},
+  async envia(id,f){f.on=true;const quem=eu?.id,F0=fila;
+    while(f.sujo&&F0===fila){f.sujo=false;const d=docs[id]?clone(docs[id]):null;
+      try{if(d)vers[id]=(await api('PUT','docs/'+id,{dados:d,ver:vers[id]||0})).ver;else{await api('DELETE','docs/'+id);delete vers[id]}if(F0===fila)aviso('')}
+      catch(x){if(F0!==fila||eu?.id!==quem)return;
+        if(x.rede){f.sujo=true;const n=guarda();aviso('Sem internet. '+(n===1?'1 mudança será enviada':n+' mudanças serão enviadas')+' quando voltar.');await new Promise(r=>setTimeout(r,4000));continue}
+        f.sujo=false;f.on=false;this.rev=-1;try{await this.puxar()}catch{}fecha();render();toast(x.status===409?'Outro aparelho mudou esta rifa agora. Atualizei a tela: confira e anote de novo.':x.msg);break}}
+    f.on=false;if(F0===fila)guarda()},
+  async sinc(){if(tela!=='app'||!ready||document.hidden)return;try{if(await this.puxar()){render();atualizaSheet()}}catch{}},
+  async sair(){if(Object.values(fila).some(x=>x.on||x.sujo))return toast('Espere enviar as mudanças antes de sair.');try{await api('POST','sair',{})}catch(x){if(x.rede)return toast(x.msg)}sairTela()},
+  rifeiros:()=>api('GET','rifeiros'),criar:o=>api('POST','rifeiros',o),mudar:(id,o)=>api('PUT','rifeiros/'+id,o),apagar:id=>api('DELETE','rifeiros/'+id),novaSenha:id=>api('POST','rifeiros/'+id+'/senha',{})
+};
+setInterval(()=>B===Servidor&&Servidor.sinc(),15000);addEventListener('focus',()=>B===Servidor&&Servidor.sinc());
+
+/* ---------- prévia dentro do Claude: sem login, tudo na conta de quem abriu ---------- */
+const Previa={login:false,col:null,solta:null,
+  async iniciar(){const[db,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]).catch(()=>[]);const id=await u?.id?.();
+    if(!db||!id){$('main').innerHTML='<p>Não consegui abrir seus dados nesta tela. Entre na sua conta do Claude e abra de novo.</p>';return}
+    this.db=db;this.raiz='data/users/'+id;this.rc=db.collection(this.raiz+'/lists/rifeiros');
+    if(volta?.vendo){vendo=volta.vendo;this.abrir(vendo)}else{tela='admin';await carregaRifeiros();render()}},
+  abrir(r){vendo=r;vazio();fila={};tela='app';this.solta?.();$('nav').hidden=true;$('main').innerHTML='<p>Abrindo…</p>';
+    const col=this.col=this.db.collection(r.id==='eu'?this.raiz:this.raiz+'/lists/w_'+r.id);
+    const t=setTimeout(()=>{if(!ready)$('main').innerHTML='<p>Ainda sem resposta. Confira a internet; as rifas aparecem assim que conectar.</p>'},10000);
+    this.solta=col.onSnapshot(s=>{if(this.col!==col||(s.metadata.fromCache&&!ready))return;const vivos=new Set;
+      for(const d of s.docs){vivos.add(d.id);if(!fila[d.id]?.on)docs[d.id]=clone(d.data())}
+      if(!s.metadata.fromCache)for(const k in docs)if(!vivos.has(k)&&!fila[k]?.on)delete docs[k];
+      clearTimeout(t);const p=!ready;ready=true;render();p?restaura():atualizaSheet()},()=>{clearTimeout(t);$('main').innerHTML='<p>A conexão com os dados caiu. Feche e abra de novo.</p>';$('nav').hidden=true;$('pick').hidden=true})},
+  gravar(id){const f=fila[id]??={};f.sujo=true;if(f.on)return;f.on=true;const col=this.col,dd=docs;
+    (async()=>{while(f.sujo){f.sujo=false;const vai=()=>dd[id]?col.doc(id).set(clone(dd[id])):col.doc(id).delete();
+      try{await vai()}catch(x){try{if(x?.code!=='unavailable')throw x;await new Promise(r=>setTimeout(r,900));await vai()}catch{toast('Não salvou. Confira a internet e tente de novo.')}}}f.on=false})()},
+  async rifeiros(){return(await this.rc.get()).docs.map(d=>({...clone(d.data()),id:d.id})).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'))},
+  valida(o,id){if(!o.nome)throw'Escreva o nome do rifeiro.';if(!/^[a-z0-9._@+-]{3,60}$/.test(o.login))throw'O usuário precisa de 3 letras ou números, sem espaço nem acento.';if(equipe.some(x=>x.login===o.login&&x.id!==id))throw'Já existe alguém com esse usuário.'},
+  async criar(o){this.valida(o);const id='f'+uid();await this.rc.doc(id).set({...o,ativo:true,criado:Date.now()});return{id}},
+  async mudar(id,o){this.valida(o,id);const v=equipe.find(x=>x.id===id);await this.rc.doc(id).set({criado:v.criado,...o})},
+  async apagar(id){const c=this.db.collection(this.raiz+'/lists/w_'+id);for(const d of(await c.get()).docs)await c.doc(d.id).delete();await this.rc.doc(id).delete()}
+};
+let equipe=[];
+async function carregaRifeiros(){try{equipe=await B.rifeiros()}catch(x){toast(x.msg||'Não consegui carregar os rifeiros.')}}
+const situacao=r=>!r.ativo?['pausado','deve']:r.vence&&r.vence<hoje()?['vencido em '+dbr(r.vence),'deve']:r.vence?['vence em '+dbr(r.vence),'pago']:['sem vencimento','pago'];
+
+const cfg=()=>docs.cfg??={pix:null,msg:MSG,marca:null};
 const rifas=()=>Object.values(docs).filter(d=>d.vendas).sort((a,b)=>b.criada-a.criada);
 const R=()=>docs[st.rid]?.vendas?docs[st.rid]:rifas()[0];
 
@@ -132,7 +166,11 @@ const chaveCli=v=>zap(v.fone)||sem(v.nome).trim().toLowerCase();
 const clientes=r=>{const g={};for(const[id,v]of Object.entries(r.vendas)){const c=g[chaveCli(v)]??={k:chaveCli(v),nome:v.nome,fone:v.fone,vs:[],deve:[],pagos:[],cob:0};c.vs.push(id);(v.pago?c.pagos:c.deve).push(...v.nums);c.fone||=v.fone;c.cob=Math.max(c.cob,v.cob||0)}return Object.values(g).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'))};
 const zap=s=>{let d=dig(s).replace(/^0+/,'');if(d.length===10||d.length===11)d='55'+d;return d};
 const wa=(fone,t)=>`https://wa.me/${zap(fone)}?text=${encodeURIComponent(t)}`;
-function mudar(r,fn,msg){const antes=JSON.stringify(r);fn(r);gravar(r.id);render();if(msg)toast(msg,()=>{docs[r.id]=JSON.parse(antes);gravar(r.id);render()})}
+/* desfazer volta só as anotações tocadas, sem apagar o que outro aparelho fez depois */
+function mudar(r,fn,msg){const antes=clone(r.vendas);fn(r);const mud=[...new Set([...Object.keys(antes),...Object.keys(r.vendas)])].filter(k=>JSON.stringify(antes[k])!==JSON.stringify(r.vendas[k]));gravar(r.id);render();
+  if(msg)toast(msg,()=>{const a=docs[r.id];if(!a)return;const outros=new Set(Object.entries(a.vendas).filter(([k])=>!mud.includes(k)).flatMap(([,v])=>v.nums));
+    if(mud.some(k=>antes[k]?.nums.some(n=>outros.has(n))))return toast('Não dá para desfazer: o número já foi vendido de novo.');
+    for(const k of mud)antes[k]?a.vendas[k]=antes[k]:delete a.vendas[k];gravar(a.id);render()})}
 
 /* ---------- Pix ---------- */
 function digitos(b,pesos){const s=pesos.reduce((a,p,i)=>a+p*b[i],0)%11;return s<2?0:11-s}
@@ -149,13 +187,13 @@ function crc(s){let c=0xFFFF;for(const ch of s){c^=ch.charCodeAt(0)<<8;for(let i
 function brcode(px,valor){const t=(i,v)=>i+String(v.length).padStart(2,'0')+v,lim=(s,n)=>sem(s).replace(/[^A-Za-z0-9 ]/g,' ').replace(/ +/g,' ').trim().slice(0,n).trim();
   const s=t('00','01')+t('26',t('00','br.gov.bcb.pix')+t('01',px.chave))+t('52','0000')+t('53','986')+t('54',(valor/100).toFixed(2))+t('58','BR')+t('59',lim(px.nome,25))+t('60',lim(px.cidade,15))+t('62',t('05','***'))+'6304';return s+crc(s)}
 function texto(r,c){const p=cfg().pix||{};const m={nome:c.nome.trim().split(' ')[0],rifa:r.nome,numeros:lista(r,c.deve),valor:brl(c.deve.length*r.preco),tipo:TIPOS[p.tipo]||'',chave:p.tipo==='telefone'?p.chave.replace('+55',''):p.chave||'',recebedor:p.nome||'',sorteio:dbr(r.data),copiaecola:p.chave?brcode(p,c.deve.length*r.preco):''};
-  return (cfg().msg||MSG).replace(/\{(\w+)\}/g,(x,k)=>k in m?m[k]:x)}
+  return (cfg().msg||MSG).split('\n').filter(l=>{const k=[...l.matchAll(/\{(\w+)\}/g)].map(x=>x[1]).filter(k=>k in m);return!k.length||k.some(k=>m[k])}).join('\n').replace(/\{(\w+)\}/g,(x,k)=>k in m?m[k]:x).replace(/\u00a0/g,' ').replace(/\n{3,}/g,'\n\n')}
 const quando=t=>{if(!t)return'ainda não cobrado';const a=new Date(t),h=new Date;a.setHours(0,0,0,0);h.setHours(0,0,0,0);const d=Math.round((h-a)/864e5);return'última cobrança '+(d<1?'hoje':d===1?'ontem':`há ${d} dias`)};
 
 /* ---------- telas ---------- */
 const T={
-numeros(r){const m=mapa(r);let h=`<label for="dig" style="margin:0">Digite os números que o cliente pediu, ou toque neles<input id="dig" inputmode="text" autocomplete="off" placeholder="Ex.: ${f(r,r.ini+7)}, ${f(r,r.ini+12)}" value="${e(st.sel.length?lista(r,st.sel):'')}"></label><p class="err" id="digE"></p><div id="grid">`;
-  for(let n=r.ini;n<=fim(r);n++){const v=m.get(n);h+=v?`<button class="${v.pago?'pago':'deve'}" data-a="ver" data-v="${e(v.id)}" aria-label="${f(r,n)}, ${e(v.nome)}, ${v.pago?'pago':'devendo'}">${f(r,n)}<small>${e(v.nome.split(' ')[0].slice(0,7))}</small></button>`:`<button data-a="sel" data-v="${n}" aria-pressed="${st.sel.includes(n)}">${f(r,n)}</button>`}
+numeros(r){const m=mapa(r);let h=`<label for="dig" style="margin:0">Digite ou toque nos números<input id="dig" inputmode="text" enterkeyhint="done" autocomplete="off" placeholder="Ex.: ${f(r,r.ini+7)}, ${f(r,r.ini+12)}" value="${e(st.sel.length?lista(r,st.sel):'')}"></label><p class="err" id="digE"></p><div id="grid">`;
+  for(let n=r.ini;n<=fim(r);n++){const v=m.get(n);h+=v?`<button class="${v.pago?'pago':'deve'}" data-a="ver" data-v="${e(v.id)}" aria-label="${f(r,n)}, ${e(v.nome)}, ${v.pago?'pago':'devendo'}">${f(r,n)}<small>${e(v.nome.split(' ')[0])}</small></button>`:`<button data-a="sel" data-v="${n}" aria-pressed="${st.sel.includes(n)}">${f(r,n)}</button>`}
   return h+'</div>'},
 clientes(r){const all=clientes(r),dev=all.filter(c=>c.deve.length);
   return `<div class="row"><button class="y" data-a="fila" ${dev.length?'':'disabled hidden'}>Cobrar todos que devem (${dev.length})</button></div>
@@ -167,16 +205,18 @@ lista(r){const q=sem(st.busca).toLowerCase().trim();
   return cs.map(c=>`<div class="cli"><div class="hd"><h3>${e(c.nome)}</h3>${c.deve.length?`<span class="tag deve">deve ${brl(c.deve.length*r.preco)}</span>`:'<span class="tag pago">pago</span>'}</div>
   <p>${c.deve.length?'Devendo: <b>'+lista(r,c.deve)+'</b>':''}${c.deve.length&&c.pagos.length?'<br>':''}${c.pagos.length?'Pagos: '+lista(r,c.pagos):''}</p>
   <p class="s">${c.fone?e(c.fone):'sem WhatsApp anotado'}${c.deve.length?' · '+quando(c.cob):''}</p>
-  <div class="row mt">${c.deve.length?`<button class="y" data-a="cobrar" data-v="${e(c.k)}">Cobrar</button><button class="p" data-a="pagou" data-v="${e(c.k)}">Pagou</button>`:''}${c.vs.map(v=>`<button data-a="ver" data-v="${e(v)}">${c.vs.length>1?'Ver '+lista(r,r.vendas[v].nums.slice(0,3)):'Ver'}</button>`).join('')}</div></div>`).join('')},
+  <div class="row mt">${c.deve.length?`<button class="y" data-a="cobrar" data-v="${e(c.k)}">Cobrar</button><button class="p" data-a="pagou" data-v="${e(c.k)}">Pagou</button>`:''}<button data-a="verCli" data-v="${e(c.k)}">Ver</button></div></div>`).join('')},
 foto(r){return `<h2>Foto dos disponíveis</h2>${T.fotoCorpo(r)}`},
 fotoCorpo(r){return `<img class="foto" id="img" alt="Cartela de ${e(r.nome)} com ${conta(r).l} números disponíveis"><p class="s" style="margin-top:8px">No celular, também dá para segurar o dedo na foto e salvar ou compartilhar.</p>
   <div class="row mt"><button class="y" data-a="share" id="bShare" hidden>Mandar no WhatsApp</button><button class="p" data-a="copiaFoto">Copiar foto</button><button data-a="baixa">Baixar</button><button data-a="copiaLista">Copiar em texto</button></div>
   ${r.total<=100?`<label class="ck"><input type="checkbox" id="nomes" ${st.nomes?'checked':''}> Mostrar na foto o nome de quem comprou</label>`:''}`},
-rifa(r){const p=cfg().pix,rs=rifas();return `<section><h2>${e(r.nome)}</h2><p>${r.total} números, de ${f(r,r.ini)} a ${f(r,fim(r))}, ${brl(r.preco)} cada.${r.data?' Sorteio em '+dbr(r.data)+'.':''}${r.obs?'<br>'+e(r.obs):''}</p>
+rifa(r){const p=cfg().pix;return `<section><h2>${e(r.nome)}</h2><p>${r.total} números, de ${f(r,r.ini)} a ${f(r,fim(r))}, ${brl(r.preco)} cada.${r.data?' Sorteio em '+dbr(r.data)+'.':''}${r.obs?'<br>'+e(r.obs):''}</p>
   <div class="row mt"><button data-a="form">Editar rifa</button><button class="p" data-a="nova">Nova rifa</button><button class="d" data-a="apagar">Apagar rifa</button></div>
-  ${rs.length>1?`<label for="troca">Rifa aberta<select id="troca">${rs.map(x=>`<option value="${e(x.id)}" ${x===r?'selected':''}>${e(x.nome)}</option>`).join('')}</select></label>`:''}</section>
-  <section><h2>Resultado do sorteio</h2><label for="res">Número sorteado<input id="res" inputmode="numeric" autocomplete="off"></label><p id="resT" class="mt" role="status"></p></section>
+  </section>
+  <section><h2>Resultado do sorteio</h2><label for="res">Número sorteado (aceita o da Loteria Federal inteiro)<input id="res" inputmode="numeric" autocomplete="off"></label><p id="resT" class="mt" role="status"></p></section>
   <section><h2>Seu Pix</h2><p>${p?`${TIPOS[p.tipo]}: <b>${e(p.chave)}</b><br>${e(p.nome)}, ${e(p.cidade)}`:'Nenhuma chave cadastrada. Sem ela, a cobrança sai sem Pix.'}</p><div class="row mt"><button data-a="pix">${p?'Trocar Pix':'Cadastrar Pix'}</button><button data-a="msg">Editar mensagem de cobrança</button></div></section>
+  <section><h2>Sua marca na foto</h2>${logoOk()?`<img class="logo" alt="Sua logo" src="${e(logoOk())}">`:''}<p>${cfg().marca?.nome?`<b>${e(cfg().marca.nome)}</b>${cfg().marca.fone?'<br>'+e(cfg().marca.fone):''}`:'Coloque sua logo, nome e WhatsApp para sair em toda foto.'}</p><div class="row mt"><button data-a="marca">${cfg().marca?'Mudar marca':'Colocar marca'}</button></div></section>
+  ${B.login?`<section><h2>Sua conta</h2><p>${e(eu.nome)}, usuário <b>${e(eu.login)}</b>${eu.vence?'<br>Acesso até '+dbr(eu.vence):''}</p><div class="row mt"><button data-a="senha">Trocar senha</button><button data-a="sair">Sair</button></div></section>`:''}
   <section><h2>Cópia de segurança</h2><p>Guarda todas as rifas, clientes e pagamentos num arquivo.</p><div class="row mt"><button data-a="backup">Salvar cópia</button><label class="btn" style="margin:0" for="imp">Abrir uma cópia</label></div><input id="imp" type="file" accept=".json,application/json" hidden></section>`}
 };
 const fPix=()=>{const p=cfg().pix||{tipo:'telefone'};return `<div class="two"><label for="pxT">Tipo da chave Pix<select id="pxT">${Object.entries(TIPOS).map(([k,t])=>`<option value="${k}" ${p.tipo===k?'selected':''}>${t[0].toUpperCase()+t.slice(1)}</option>`).join('')}</select></label><label for="pxC">Chave Pix<input id="pxC" autocomplete="off" value="${e(p.chave)}"></label><label for="pxN">Nome de quem recebe<input id="pxN" maxlength="60" value="${e(p.nome)}"></label><label for="pxM">Cidade<input id="pxM" maxlength="40" value="${e(p.cidade)}"></label></div>`};
@@ -184,43 +224,61 @@ const lePix=()=>{const tipo=$('pxT').value,ch=$('pxC').value,nome=$('pxN').value
   const chave=normChave(tipo,ch);if(!chave)throw`Essa chave não parece ser ${TIPOS[tipo]}. Confira o tipo e os dígitos.`;
   if(!sem(nome).replace(/[^A-Za-z]/g,'')||!sem(cidade).replace(/[^A-Za-z]/g,''))throw'Preencha o nome de quem recebe e a cidade: o Pix copia e cola precisa dos dois.';return{tipo,chave,nome,cidade}};
 const fRifa=r=>`<label for="rN">Prêmio ou nome da rifa<input id="rN" required maxlength="60" placeholder="Ex.: Cesta de Natal" value="${e(r?.nome)}"></label>
- <div class="two"><label for="rP">Valor de cada número<input id="rP" required inputmode="decimal" placeholder="10,00" value="${r?(r.preco/100).toFixed(2).replace('.',','):''}"></label>
- <label for="rQ">Quantos números<select id="rQ">${[...new Set([25,50,100,200,300,500,1000,r?.total||100])].sort((a,b)=>a-b).map(n=>`<option ${n===(r?.total||100)?'selected':''}>${n}</option>`).join('')}</select></label>
+ <div class="two"><label for="rP">Valor do número<input id="rP" required inputmode="decimal" placeholder="10,00" value="${r?(r.preco/100).toFixed(2).replace('.',','):''}"></label>
+ <label for="rQ">Quantos<select id="rQ">${[...new Set([25,50,100,200,300,500,1000,r?.total||100])].sort((a,b)=>a-b).map(n=>`<option ${n===(r?.total||100)?'selected':''}>${n}</option>`).join('')}</select></label>
  <label for="rI">Começa em<select id="rI"><option value="0">00</option><option value="1" ${r?.ini?'selected':''}>01</option></select></label>
  <label for="rD">Data do sorteio<input id="rD" type="date" value="${e(r?.data)}"></label></div>
  <label for="rO">Observação que sai na foto (opcional)<input id="rO" maxlength="80" placeholder="Ex.: Sorteio pela Loteria Federal" value="${e(r?.obs)}"></label>`;
+const logoOk=()=>{const l=cfg().marca?.logo;return typeof l==='string'&&/^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(l)?l:''};
+let logoNova;
 const box=(t,b,ok,submit)=>`<form data-s="${submit}" novalidate><div class="hd"><h2>${t}</h2><button type="button" data-a="fecha">Fechar</button></div>${b}<p class="err" id="err" role="alert"></p>${ok?`<div class="row mt"><button class="p">${ok}</button></div>`:''}</form>`;
 const S={
 form:id=>{const r=docs[id];return box(r?'Editar rifa':'Nova rifa',fRifa(r)+(r||cfg().pix?'':'<h3 style="margin-top:22px">Para cobrar com Pix</h3>'+fPix()),r?'Salvar':'Criar rifa','rifa')},
+marca:()=>{logoNova=logoOk();const m=cfg().marca||{};return box('Sua marca na foto',`<label for="mN">Nome<input id="mN" maxlength="40" value="${e(m.nome)}" placeholder="Ex.: Rifas do Zé"></label><label for="mF">WhatsApp ou Instagram<input id="mF" maxlength="40" value="${e(m.fone)}"></label><p class="mt" style="font-weight:600">Logo</p><img class="logo" id="mI" alt="Logo escolhida" src="${e(logoNova)}" ${logoNova?'':'hidden'}><div class="row" style="margin-top:8px"><label class="btn" style="margin:0" for="mL">Escolher imagem</label><button type="button" data-a="tiraLogo">Tirar logo</button></div><input id="mL" type="file" accept="image/*" hidden>`,'Salvar marca','marca')},
+trocaRifa:()=>box('Suas rifas',rifas().map(x=>`<div class="row mt"><button type="button" class="${x===R()?'p':''}" data-a="abreRifa" data-v="${e(x.id)}">${e(x.nome)}</button></div>`).join('')+'<div class="row mt"><button type="button" class="y" data-a="nova">Nova rifa</button></div>'),
+senha:()=>box('Trocar senha',fSenha(),'Salvar senha','senha'),
+rifeiro:id=>{const x=equipe.find(x=>x.id===id);if(id&&!x)return null;return box(x?'Ficha do rifeiro':'Novo rifeiro',`<label for="fN">Nome<input id="fN" maxlength="60" autocomplete="off" value="${e(x?.nome)}"></label><label for="fL">Usuário para entrar<input id="fL" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Ex.: rifasdoze" value="${e(x?.login)}"></label><div class="two"><label for="fF">WhatsApp com DDD<input id="fF" type="tel" autocomplete="off" value="${e(x?.fone)}"></label><label for="fV">Acesso até<input id="fV" type="date" value="${e(x?x.vence:mais30())}"></label></div><p class="s" style="margin-top:6px">Sem data, o acesso não vence.</p>${x?`<label class="ck"><input id="fA" type="checkbox" ${x.ativo?'checked':''}> Acesso liberado</label>`:''}`,x?'Salvar':'Cadastrar','rifeiro')+(x?`<div class="row mt">${B.login?`<button data-a="novaSenha" data-v="${e(id)}">Gerar nova senha</button>`:''}<button class="d" data-a="apagarRif" data-v="${e(id)}">Apagar rifeiro</button></div>`:'')},
+apagarRif:id=>{const x=equipe.find(x=>x.id===id);return x?box('Apagar '+e(x.nome)+'?','<p class="mt">Some com a conta, todas as rifas e os clientes dele. Não dá para desfazer. Para só cortar o acesso, desmarque "Acesso liberado" na ficha.</p><div class="row mt"><button type="button" class="d" data-a="apagaRifJa" data-v="'+e(id)+'">Apagar tudo</button><button type="button" data-a="fecha">Manter</button></div>'):null},
+acesso:(x,senha)=>{const t=`Oi, ${x.nome.split(' ')[0]}! Seu acesso ao Talão do rifeiro está pronto.\n\nEntre em: ${location.origin+location.pathname}\nUsuário: ${x.login}\nSenha provisória: ${senha}\n\nNo primeiro acesso você escolhe a sua senha.`;return box('Acesso de '+e(x.nome),`<p class="mt">A senha aparece só agora. Mande para o rifeiro antes de fechar.</p><pre>${e(t)}</pre><div class="row mt"><a class="btn y" target="_blank" rel="noopener" href="${e(wa(x.fone,t))}">Mandar no WhatsApp</a><button type="button" class="p" data-a="copiaMsg">Copiar</button></div>`)},
 pix:()=>box('Seu Pix',fPix(),'Salvar Pix','pix'),
 msg:()=>box('Mensagem de cobrança',`<label for="mT">Texto<textarea id="mT">${e(cfg().msg||MSG)}</textarea></label><p class="s mt">Trocados sozinhos em cada cobrança: {nome} {rifa} {numeros} {valor} {tipo} {chave} {recebedor} {sorteio} {copiaecola}</p><div class="row mt"><button type="button" data-a="msgPad">Voltar ao texto original</button></div>`,'Salvar mensagem','msg'),
 venda:a=>{const r=R(),v=a?r.vendas[a]:null;const nomes=clientes(r);return box(v?'Editar anotação':'Anotar cliente',`<label for="vN">Nome do cliente<input id="vN" list="cl" autocomplete="off" maxlength="60" value="${e(v?.nome)}"></label><datalist id="cl">${nomes.map(c=>`<option value="${e(c.nome)}">`).join('')}</datalist>
  <label for="vF">WhatsApp com DDD<input id="vF" type="tel" autocomplete="off" placeholder="11 91234-5678" value="${e(v?.fone)}"></label><label for="vS">Números<input id="vS" autocomplete="off" value="${e(lista(r,v?v.nums:st.sel))}"></label>
  <label class="ck"><input id="vP" type="checkbox" ${v?.pago?'checked':''}> Já pagou <span id="vT"></span></label>`,v?'Salvar':'Salvar e ver a foto','venda')},
-ver:a=>{const r=R(),v=r.vendas[a];if(!v)return null;return box(e(v.nome),`<p class="mt"><span class="n" style="font-size:34px">${lista(r,v.nums)}</span></p><p>${brl(v.nums.length*r.preco)} <span class="tag ${v.pago?'pago':'deve'}">${v.pago?'pago':'devendo'}</span></p><p class="s">${v.fone?e(v.fone):'sem WhatsApp anotado'} · anotado em ${new Date(v.ts).toLocaleDateString('pt-BR')}</p>
+verCli:k=>{const r=R(),c=clientes(r).find(c=>c.k===k);if(!c)return null;return box(e(c.nome),`<p class="mt">Esse cliente tem mais de uma anotação. Qual você quer abrir?</p>${c.vs.map(v=>`<div class="row mt"><button type="button" data-a="ver" data-v="${e(v)}">${lista(r,r.vendas[v].nums)}: ${r.vendas[v].pago?'pago':'devendo'}</button></div>`).join('')}`)},
+ver:a=>{const r=R(),v=r?.vendas[a];if(!v)return null;return box(e(v.nome),`<p class="mt"><span class="n" style="font-size:34px">${lista(r,v.nums)}</span></p><p>${brl(v.nums.length*r.preco)} <span class="tag ${v.pago?'pago':'deve'}">${v.pago?'pago':'devendo'}</span></p><p class="s">${v.fone?e(v.fone):'sem WhatsApp anotado'} · anotado em ${new Date(v.ts).toLocaleDateString('pt-BR')}</p>
  <div class="row mt">${v.pago?`<a class="btn y" target="_blank" rel="noopener" href="${e(wa(v.fone,`Oi, ${v.nome.split(' ')[0]}! Pagamento confirmado ✅\n\n*${r.nome}*\nSeus números: *${lista(r,v.nums)}*${r.data?'\nSorteio: '+dbr(r.data):''}\n\nBoa sorte!`))}">Mandar confirmação</a><button type="button" data-a="pg" data-v="${e(a)}">Marcar como não pago</button>`:`<button type="button" class="y" data-a="cobrar" data-v="${e(chaveCli(v))}">Cobrar</button><button type="button" class="p" data-a="pg" data-v="${e(a)}">Pagou</button>`}</div>
  <div class="row mt"><button type="button" data-a="edita" data-v="${e(a)}">Editar</button><button type="button" class="d" data-a="libera" data-v="${e(a)}">Liberar números</button></div>`)},
-cobrar:(k,resto)=>{const r=R(),c=clientes(r).find(c=>c.k===k&&c.deve.length);if(!c)return null;const t=texto(r,c),p=cfg().pix;return box('Cobrar '+e(c.nome),`${resto?`<p class="s">${resto.length?`Depois deste, ${resto.length===1?'falta 1':'faltam '+resto.length}`:'Último da fila'}</p>`:''}<pre>${e(t)}</pre>${p?'':'<p class="err">Você ainda não cadastrou seu Pix. Faça isso na aba Rifa.</p>'}${zap(c.fone)?'':'<p class="s mt">Sem telefone anotado: o WhatsApp vai pedir para escolher o contato.</p>'}
+cobrar:(k,resto)=>{const r=R(),c=clientes(r).find(c=>c.k===k&&c.deve.length);if(!c)return null;const t=texto(r,c),p=cfg().pix;return box('Cobrar '+e(c.nome),`${resto?`<p class="s">${resto.length?`Depois deste, ${resto.length===1?'falta 1':'faltam '+resto.length}`:'Último da fila'}</p>`:''}<pre>${e(t)}</pre>${p?'':'<p class="err">Você ainda não cadastrou seu Pix, então a cobrança vai sem ele.</p><div class="row mt"><button type="button" data-a="pix">Cadastrar Pix</button></div>'}${zap(c.fone)?'':'<p class="s mt">Sem telefone anotado: o WhatsApp vai pedir para escolher o contato.</p>'}
  <div class="row mt"><a class="btn y" id="aCob" data-a="foi" data-v="${e(k)}" target="_blank" rel="noopener" href="${e(wa(c.fone,t))}">Abrir no WhatsApp</a></div>
  <div class="row mt">${p?`<a class="btn" target="_blank" rel="noopener" href="${e(wa(c.fone,brcode(p,c.deve.length*r.preco)))}">Mandar Pix copia e cola</a>`:''}<button type="button" data-a="copiaMsg">Copiar mensagem</button>${resto?`<button type="button" class="p" data-a="prox">${resto.length?'Próximo':'Terminar'}</button>`:''}</div>`)},
 foto:()=>box('Foto atualizada',T.fotoCorpo(R())),
 apagar:()=>box('Apagar esta rifa?',`<p class="mt">Some com <b>${e(R().nome)}</b> e as ${Object.keys(R().vendas).length} anotações dela.</p><div class="row mt"><button type="button" class="d" data-a="apagaJa">Apagar rifa</button><button type="button" data-a="fecha">Manter</button></div>`)
 };
+const fSenha=()=>`<label for="sA">Senha atual<input id="sA" type="password" autocomplete="current-password"></label><label for="sN">Senha nova, com 6 ou mais caracteres<input id="sN" type="password" autocomplete="new-password"></label><label for="sR">Repita a senha nova<input id="sR" type="password" autocomplete="new-password"></label>`;
+/* telas só de leitura acompanham o que chega de outro aparelho; formulário aberto não é mexido */
+function atualizaSheet(){if(st.sheet&&['ver','verCli'].includes(st.sheet[0])&&$('dlg').open)sheet(...st.sheet)}
 function sheet(n,...a){const h=S[n](...a);if(!h)return fecha();st.sheet=[n,...a];$('dlg').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;if($('vT'))total();if($('img'))foto();hot()}
 function fecha(){st.sheet=null;if($('dlg').open)$('dlg').close();$('dlg').innerHTML='';hot()}
-$('dlg').addEventListener('close',()=>{if(st.sheet){st.sheet=null;$('dlg').innerHTML=''}if(st.tab==='foto'&&R())foto()});
+$('dlg').addEventListener('close',()=>{if($('dlg').open)return;if(st.sheet){st.sheet=null;$('dlg').innerHTML=''}if(st.tab==='foto'&&R())foto()});
 function total(){const r=R(),q=ler($('vS').value).length;$('vT').textContent=q?brl(q*r.preco):''}
 let tt;function toast(m,undo){const t=$('toast');t.innerHTML=`<span>${e(m)}</span>`;if(undo){const b=document.createElement('button');b.textContent='Desfazer';b.onclick=()=>{t.hidePopover();undo()};t.append(b)}
-  if(t.matches(':popover-open'))t.hidePopover();($('dlg').open&&undo==null?$('dlg'):document.body).append(t);t.showPopover();clearTimeout(tt);tt=setTimeout(()=>{if(t.matches(':popover-open'))t.hidePopover()},undo?7000:3500)}
+  if(t.matches(':popover-open'))t.hidePopover();($('dlg').open&&undo==null?$('dlg'):document.body).append(t);t.style.top=($('dlg').open?80:Math.max(10,$('nav').hidden?10:$('topo').getBoundingClientRect().bottom+8))+'px';t.showPopover();clearTimeout(tt);tt=setTimeout(()=>{if(t.matches(':popover-open'))t.hidePopover()},undo?7000:3500)}
 /* o toast volta ao body antes de o diálogo ser redesenhado */
 new MutationObserver(()=>{if(!$('toast'))document.body.append(toastEl)}).observe($('dlg'),{childList:true});const toastEl=$('toast');
 
+const volta1=()=>B&&!B.login&&vendo?`<div class="volta"><span>Talão de ${e(vendo.nome)}</span><button data-a="voltar">Todos os rifeiros</button></div>`:'';
 function render(){
+  if(tela!=='app'){$('nav').hidden=true;$('pick').hidden=true;
+    if(tela==='semrede'){$('main').innerHTML='<p>Sem conexão. Tentando de novo…</p>';return}
+    if(tela==='login'){$('head').innerHTML='<h1>Talão do rifeiro</h1>';$('main').innerHTML='<form class="entra" data-s="entrar" novalidate><h2>Entrar</h2><label for="lU">Usuário<input id="lU" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label for="lS">Senha<input id="lS" type="password" autocomplete="current-password"></label><p class="err" id="err" role="alert"></p><div class="row mt"><button class="p">Entrar</button></div><p class="s mt">Esqueceu a senha? Peça uma nova a quem te cadastrou.</p></form>'}
+    if(tela==='senha'){$('head').innerHTML='<h1>Talão do rifeiro</h1>';$('main').innerHTML=`<form class="entra" data-s="senha" novalidate><h2>Escolha sua senha</h2><p>A senha atual é a provisória que você acabou de usar.</p>${fSenha()}<p class="err" id="err" role="alert"></p><div class="row mt"><button class="p">Salvar e entrar</button><button type="button" data-a="sair">Sair</button></div></form>`}
+    if(tela==='admin')admin();return}
   if(!ready)return;const r=R();$('nav').hidden=!r;
-  if(!r){$('pick').hidden=true;$('head').innerHTML='<h1>Talão do rifeiro</h1><p>Anote quem comprou, cobre com Pix e mande a foto dos números que sobraram.</p>';
+  if(!r){$('pick').hidden=true;$('head').innerHTML=volta1()+'<h1>Talão do rifeiro</h1><p>Anote quem comprou, cobre com Pix e mande a foto dos números que sobraram.</p>'+(B.login?'<button data-a="sair" style="margin-top:10px">Sair</button>':'');
     if(!$('rN'))$('main').innerHTML=`<form data-s="rifa" novalidate><h2>Crie sua primeira rifa</h2>${fRifa()}${cfg().pix?'':'<h3 style="margin-top:22px">Para cobrar com Pix</h3>'+fPix()}<p class="err" id="err" role="alert"></p><div class="row mt"><button class="p">Criar rifa</button></div></form><p class="mt"><label class="btn" for="imp" style="margin:0">Abrir uma cópia de segurança</label><input id="imp" type="file" accept=".json,application/json" hidden></p>`;return}
-  st.rid=r.id;const c=conta(r),pc=n=>n/r.total*100+'%';
-  $('head').innerHTML=`<div class="top"><h1>${e(r.nome)}</h1></div>${aviso?`<p>${aviso}</p>`:''}<div class="figs"><div><b>${c.l}</b><span>livres de ${r.total}</span></div><div><b>${brl(c.p*r.preco)}</b><span>recebido</span></div><div><b>${brl(c.d*r.preco)}</b><span>a receber</span></div></div><div class="bar" role="img" aria-label="${c.p} pagos, ${c.d} devendo, ${c.l} livres"><i style="width:${pc(c.p)};background:var(--pago)"></i><i style="width:${pc(c.d)};background:var(--deve)"></i></div>`;
+  if(st.rid!==r.id||!st.lembrou){st.rid=r.id;st.lembrou=1;try{if(B.login)localStorage.setItem(LS('rid'),r.id)}catch{}}const c=conta(r),pc=n=>n/r.total*100+'%';
+  $('head').innerHTML=`${volta1()}<div class="top"><h1>${e(r.nome)}</h1>${rifas().length>1?'<button data-a="trocaRifa">Trocar</button>':''}</div><div class="figs"><div><b>${c.l}</b><span>livres de ${r.total}</span></div><div><b>${brl(c.p*r.preco)}</b><span>recebido</span></div><div><b>${brl(c.d*r.preco)}</b><span>a receber</span></div></div><div class="bar" role="img" aria-label="${c.p} pagos, ${c.d} devendo, ${c.l} livres"><i style="width:${pc(c.p)};background:var(--pago)"></i><i style="width:${pc(c.d)};background:var(--deve)"></i></div>`;
   const m=mapa(r);st.sel=st.sel.filter(n=>!m.has(n)&&n>=r.ini&&n<=fim(r));
   const a=document.activeElement,ai=$('main').contains(a)&&a.id,val=ai&&a.value,pos=ai&&a.selectionStart,rv=$('res')?.value;
   $('main').innerHTML=T[st.tab](r);
@@ -228,23 +286,28 @@ function render(){
   if(ai&&$(ai)&&$(ai).type!=='checkbox'){$(ai).value=val;$(ai).focus();try{$(ai).setSelectionRange(pos,pos)}catch{}}
   for(const b of $('nav').querySelectorAll('button'))b.dataset.v===st.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
   barra();if(st.tab==='foto')foto();hot()}
-function barra(){const r=R(),q=st.sel.length;$('pick').hidden=!(q&&st.tab==='numeros');$('pick').innerHTML=`<div class="w"><p>${q} ${q===1?'número':'números'}, ${brl(q*r.preco)}</p><button data-a="limpa">Limpar</button><button class="p" data-a="anota">Anotar</button></div>`}
+function admin(){const v=equipe.filter(r=>r.ativo&&r.vence&&r.vence<hoje()).length,a=equipe.filter(r=>r.ativo).length-v,q=$('bR')?.value||'',foco=document.activeElement?.id==='bR';
+  $('head').innerHTML=`<div class="top"><h1>Rifeiros</h1><button class="p" data-a="novoRif">Novo rifeiro</button></div><div class="figs"><div><b>${a}</b><span>com acesso</span></div><div><b>${v}</b><span>vencidos</span></div><div><b>${equipe.length-a-v}</b><span>pausados</span></div></div>`;
+  $('main').innerHTML=`${equipe.length>5?`<label for="bR" style="margin-top:0">Procurar rifeiro<input id="bR" type="search" autocomplete="off" value="${e(q)}"></label>`:''}<div id="lR">${listaRif(q)}</div>${B.login?'<section class="mt"><h2>Sua conta</h2><p>Você vê a situação de cada rifeiro, mas não os clientes dele.</p><div class="row mt"><button data-a="senha">Trocar senha</button><button data-a="sair">Sair</button></div></section>':'<p class="s mt">Esta é a prévia: aqui só você entra e abre o talão de cada rifeiro. Usuário e senha passam a valer quando o sistema estiver hospedado.</p>'}`;if(foco)$('bR')?.focus();hot()}
+function listaRif(q){q=sem(q).toLowerCase().trim();const l=equipe.filter(r=>!q||sem(r.nome+' '+r.login).toLowerCase().includes(q)),eu0=!B.login&&!q?`<div class="cli"><div class="hd"><h3>Minhas rifas</h3></div><div class="row mt"><button class="p" data-a="abrirRif" data-v="eu">Abrir talão</button></div></div>`:'';
+  return eu0+(l.length?l.map(r=>{const[t,k]=situacao(r);return`<div class="cli"><div class="hd"><h3>${e(r.nome)}</h3><span class="tag ${k}">${t}</span></div><p class="s">${e(r.login)}${r.fone?' · '+e(r.fone):''}${B.login?`<br>${r.rifas} ${r.rifas===1?'rifa':'rifas'}, ${r.vendidos} ${r.vendidos===1?'número vendido':'números vendidos'} · ${r.acesso?'entrou em '+new Date(r.acesso).toLocaleDateString('pt-BR'):'ainda não entrou'}`:''}</p><div class="row mt">${B.login?'':`<button class="p" data-a="abrirRif" data-v="${e(r.id)}">Abrir talão</button>`}<button data-a="renova" data-v="${e(r.id)}">Mais 30 dias</button><button data-a="ficha" data-v="${e(r.id)}">Ficha</button></div></div>`}).join(''):`<p class="mt">${q?'Ninguém com esse nome.':'Nenhum rifeiro ainda. Toque em "Novo rifeiro" para cadastrar o primeiro.'}</p>`)}
+function barra(){const r=R(),q=st.sel.length,o=q?'':'disabled';$('pick').hidden=st.tab!=='numeros';$('pick').className=q?'on':'';$('pick').innerHTML=`<div class="w"><p>${q?`${q} ${q===1?'número':'números'}, <span class="nb">${brl(q*r.preco)}</span>`:conta(r).l?'Escolha os números':'Tudo vendido'}</p><button data-a="limpa" ${o}>Limpar</button><button class="p" data-a="anota" ${o}>Anotar</button></div>`}
 function marca(){for(const b of $('grid').querySelectorAll('[data-a=sel]'))b.setAttribute('aria-pressed',st.sel.includes(+b.dataset.v));barra();hot()}
-function resultado(){const r=R(),t=$('res').value;if(!dig(t)){$('resT').textContent='';return}const n=+dig(t),v=mapa(r).get(n);
-  $('resT').innerHTML=n<r.ini||n>fim(r)?'Esse número não existe nesta rifa.':v?`<span class="n" style="font-size:30px">${e(v.nome)}</span><br>${e(v.fone||'sem WhatsApp anotado')} <span class="tag ${v.pago?'pago':'deve'}">${v.pago?'pago':'não pagou'}</span>`:`O ${f(r,n)} não foi vendido.`}
+function resultado(){const r=R(),t=$('res').value;if(!dig(t)){$('resT').textContent='';return}let d=dig(t);const w=String(r.total).length-1,dez=/^10+$/.test(r.total),corta=dez&&d.length>w&&+d>fim(r);if(corta)d=d.slice(-w);let n=+d;if(dez&&r.ini&&n===0)n=r.total;const v=mapa(r).get(n);
+  $('resT').innerHTML=(corta?`Vale o final <b>${f(r,n)}</b>.<br>`:'')+(n<r.ini||n>fim(r)?'Esse número não existe nesta rifa.':v?`<span class="n" style="font-size:30px">${e(v.nome)}</span><br>${e(v.fone||'sem WhatsApp anotado')} <span class="tag ${v.pago?'pago':'deve'}">${v.pago?'pago':'não pagou'}</span>`:`O ${f(r,n)} não foi vendido.`)}
 
 /* ---------- foto ---------- */
 let blob=null,url=null,vez=0;
 async function foto(){
-  const my=++vez,r=R();blob=null;try{await Promise.all([document.fonts.load('700 40px "Barlow Condensed"','0'),document.fonts.load('600 30px Barlow','a')])}catch{}
+  const my=++vez,r=R();if(!r)return;const mk=cfg().marca,lg=logoOk();let li=null;if(lg)try{li=new Image;li.src=lg;await li.decode()}catch{li=null}blob=null;try{await Promise.all([document.fonts.load('700 40px "Barlow Condensed"','0'),document.fonts.load('600 30px Barlow','a')])}catch{}
   const W=1080,P=54,cv=document.createElement('canvas'),x=cv.getContext('2d'),cols=r.total<=50?5:r.total<=100?10:r.total<=300?15:20,gap=cols>10?6:10,cw=(W-2*P-gap*(cols-1))/cols,ch=cols===5?96:cols===10?Math.max(cw,92):cw*.86,rows=Math.ceil(r.total/cols);
   const B=(s,w=700)=>`${w} ${s}px "Barlow Condensed","Arial Narrow",sans-serif`;
   const quebra=(t,w)=>{const o=[''];for(const p of t.split(' ')){const k=(o.at(-1)+' '+p).trim();if(x.measureText(k).width<=w||!o.at(-1))o[o.length-1]=k;else o.push(p)}return o.slice(0,3)};
-  x.font=B(92);const tl=quebra(r.nome,W-2*P),c=conta(r),info=[brl(r.preco)+' cada número',r.data&&'Sorteio '+dbr(r.data)].filter(Boolean).join('   •   ');
-  const y0=70+tl.length*90+(r.obs?46:0)+76+44,H=Math.ceil(y0+rows*(ch+gap)+190);cv.width=W;cv.height=H;
+  x.font=B(92);const LG=li?150:0,lw=W-2*P-(LG?LG+30:0),tl=quebra(r.nome,lw),c=conta(r),info=[brl(r.preco)+' cada número',r.data&&'Sorteio '+dbr(r.data)].filter(Boolean).join('   •   ');
+  const y0=70+tl.length*90+(r.obs?46:0)+76+44,H=Math.ceil(y0+rows*(ch+gap)+190+(mk?.nome||mk?.fone?64:0));cv.width=W;cv.height=H;
   const pink='#ffb3c4',ink='#1b1f78';x.fillStyle=pink;x.fillRect(0,0,W,H);x.textBaseline='alphabetic';x.fillStyle=ink;x.font=B(92);
-  let y=70+66;for(const l of tl){x.fillText(l,P,y,W-2*P);y+=90}y-=28;
-  x.font='600 40px Barlow,sans-serif';x.fillText(info,P,y,W-2*P);y+=46;if(r.obs){x.font='500 32px Barlow,sans-serif';x.fillText(r.obs,P,y,W-2*P)}
+  let y=70+66;for(const l of tl){x.fillText(l,P,y,lw);y+=90}y-=28;if(li){const k=Math.min(LG/li.naturalWidth,LG/li.naturalHeight),a=li.naturalWidth*k,b=li.naturalHeight*k;x.drawImage(li,W-P-a,40,a,b)}
+  x.font='600 40px Barlow,sans-serif';x.fillText(info,P,y,lw);y+=46;if(r.obs){x.font='500 32px Barlow,sans-serif';x.fillText(r.obs,P,y,W-2*P)}
   const m=mapa(r);x.textAlign='center';
   for(let i=0;i<r.total;i++){const n=r.ini+i,v=m.get(n),px=P+(i%cols)*(cw+gap),py=y0-20+Math.floor(i/cols)*(ch+gap),cx=px+cw/2;
     x.beginPath();x.roundRect(px,py,cw,ch,cols>10?4:8);x.fillStyle=v?ink:'#fff';x.fill();
@@ -252,8 +315,9 @@ async function foto(){
     const nm=v&&nomesOn(r);x.fillStyle=v?'#8d90d6':ink;x.fillText(f(r,n),cx,py+ch/2+fs*.34-(nm?ch*.14:0));
     if(nm){x.font='600 21px Barlow,sans-serif';x.fillStyle='#fff';let t=v.nome.split(' ')[0];while(t.length>1&&x.measureText(t).width>cw-8)t=t.slice(0,-1);x.fillText(t,cx,py+ch-12)}
     else if(v){x.strokeStyle='#ff6b88';x.lineWidth=cols>10?4:7;x.lineCap='round';x.beginPath();x.moveTo(px+cw*.18,py+ch*.8);x.lineTo(px+cw*.82,py+ch*.2);x.stroke()}}
-  x.textAlign='left';x.fillStyle=ink;x.font=B(64);const pe=H-92;x.fillText(c.l?`${c.l} ${c.l===1?'número disponível':'números disponíveis'}`:'Todos os números vendidos',P,pe,W-2*P);
+  x.textAlign='left';x.fillStyle=ink;x.font=B(64);const pe=H-92-(mk?.nome||mk?.fone?64:0);x.fillText(c.l?`${c.l} ${c.l===1?'número disponível':'números disponíveis'}`:'Todos os números vendidos',P,pe,W-2*P);
   x.font='500 28px Barlow,sans-serif';x.fillText((nomesOn(r)?'Azul já foi.':'Azul riscado já foi.')+' Atualizado em '+new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}),P,pe+46);
+  if(mk?.nome||mk?.fone){x.font=B(46);x.fillText([mk.nome,mk.fone].filter(Boolean).join('   •   '),P,pe+110,W-2*P)}
   const b=await new Promise(k=>cv.toBlob(k,'image/png'));if(my!==vez)return;blob=b;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);
   for(const i of document.querySelectorAll('#img'))i.src=url;
   let ok=false;try{ok=!window.claude?.use&&navigator.canShare?.({files:[arq()]})}catch{}for(const s of document.querySelectorAll('#bShare'))s.hidden=!ok}
@@ -268,10 +332,18 @@ async function baixar(nome,data){
 
 /* ---------- ações ---------- */
 const A={
+async sair(){await B.sair()},senha(){sheet('senha')},marca(){sheet('marca')},tiraLogo(){logoNova='';$('mI').hidden=true},
+trocaRifa(){sheet('trocaRifa')},abreRifa(v){st.rid=v;st.lembrou=0;st.sel=[];fecha();render()},
+novoRif(){sheet('rifeiro',null)},ficha(v){sheet('rifeiro',v)},apagarRif(v){sheet('apagarRif',v)},
+async apagaRifJa(v){await B.apagar(v);fecha();await carregaRifeiros();render();toast('Rifeiro apagado.')},
+async renova(v){const x=equipe.find(x=>x.id===v),ate=mais30(x.vence);await B.mudar(v,{nome:x.nome,login:x.login,fone:x.fone,ativo:x.ativo,vence:ate});await carregaRifeiros();render();toast(x.nome+' tem acesso até '+dbr(ate)+'.')},
+async novaSenha(v){const x=equipe.find(x=>x.id===v),{senha}=await B.novaSenha(v);sheet('acesso',x,senha)},
+abrirRif(v){Object.assign(st,{rid:null,tab:'numeros',sel:[],busca:''});B.abrir(v==='eu'?{id:'eu',nome:'minhas rifas'}:equipe.find(x=>x.id===v));scrollTo(0,0)},
+async voltar(){B.solta?.();B.col=null;vendo=null;vazio();tela='admin';render();await carregaRifeiros();render();scrollTo(0,0)},
 tab(v){st.tab=v;render();scrollTo(0,0)},
 sel(v){v=+v;st.sel=st.sel.includes(v)?st.sel.filter(n=>n!==v):[...st.sel,v];$('dig').value=lista(R(),st.sel);$('digE').textContent='';marca()},
 limpa(){st.sel=[];render()},anota(){sheet('venda',null)},
-ver(v){sheet('ver',v)},edita(v){sheet('venda',v)},fecha,
+ver(v){sheet('ver',v)},verCli(k){const c=clientes(R()).find(c=>c.k===k);c.vs.length>1?sheet('verCli',k):sheet('ver',c.vs[0])},edita(v){sheet('venda',v)},fecha,
 pg(v){const r=R();fecha();mudar(r,r=>{r.vendas[v].pago=!r.vendas[v].pago},r.vendas[v].pago?'Marcado como não pago.':'Pagamento anotado.');},
 libera(v){const r=R(),t=lista(r,r.vendas[v].nums);fecha();mudar(r,r=>{delete r.vendas[v]},'Liberado: '+t)},
 pagou(k){const r=R(),c=clientes(r).find(c=>c.k===k);mudar(r,r=>{for(const id of c.vs)r.vendas[id].pago=true},c.nome+' pagou.')},
@@ -291,6 +363,12 @@ copiaLista(){const r=R(),m=mapa(r),l=[];for(let n=r.ini;n<=fim(r);n++)if(!m.has(
 backup(){baixar('copia-das-rifas.json',JSON.stringify({talao:1,docs},null,1))}
 };
 const F={
+async entrar(){const u=await api('POST','entrar',{login:$('lU').value,senha:$('lS').value});await B.entrou(u);scrollTo(0,0)},
+async senha(){if($('sN').value!==$('sR').value)throw'As duas senhas novas estão diferentes.';const u=await api('POST','senha',{atual:$('sA').value,nova:$('sN').value});if(tela==='senha')await B.entrou(u);else{fecha();toast('Senha trocada.')}},
+marca(){const nome=$('mN').value.trim(),fone=$('mF').value.trim();cfg().marca=nome||fone||logoNova?{nome,fone,logo:logoNova||''}:null;gravar('cfg');fecha();render();toast('Marca salva.')},
+async rifeiro(){const id=st.sheet[1],o={nome:$('fN').value.trim(),login:$('fL').value.trim().toLowerCase(),fone:$('fF').value.trim(),vence:$('fV').value,ativo:$('fA')?$('fA').checked:true};
+  if(zap(o.fone)&&!/^\d{12,15}$/.test(zap(o.fone)))throw'O WhatsApp precisa do DDD e do número completo.';
+  const j=id?await B.mudar(id,o):await B.criar(o);await carregaRifeiros();render();if(j?.senha)sheet('acesso',o,j.senha);else{fecha();toast(id?'Ficha salva.':'Rifeiro cadastrado.')}},
 rifa(form){const id=form.closest('dialog')?st.sheet[1]:null,old=docs[id];const nome=$('rN').value.trim(),preco=cents($('rP').value),total=+$('rQ').value,ini=+$('rI').value;
   if(!nome)throw'Escreva o prêmio ou o nome da rifa.';if(!preco)throw'Coloque o valor de cada número.';
   if(old&&Object.values(old.vendas).some(v=>v.nums.some(n=>n<ini||n>ini+total-1)))throw'Já existe número vendido fora dessa faixa. Libere ele antes de mudar a quantidade ou o começo.';
@@ -300,25 +378,27 @@ rifa(form){const id=form.closest('dialog')?st.sheet[1]:null,old=docs[id];const n
   docs[nova.id]=nova;st.rid=nova.id;if(!old){st.sel=[];st.tab='numeros'}gravar(nova.id);fecha();render()},
 pix(){cfg().pix=lePix();gravar('cfg');fecha();render();toast('Pix salvo.')},
 msg(){cfg().msg=$('mT').value.trim()||MSG;gravar('cfg');fecha();toast('Mensagem salva.')},
-venda(){const r=R(),id=st.sheet[1],nome=$('vN').value.trim(),fone=$('vF').value.trim(),nums=ler($('vS').value),m=mapa(r),z=zap(fone);
+venda(){const r=R(),id=st.sheet[1];if(!r||(id&&!r.vendas[id])){fecha();return toast('Essa anotação foi apagada em outro aparelho.')}const nome=$('vN').value.trim(),fone=$('vF').value.trim(),nums=ler($('vS').value),m=mapa(r),z=zap(fone);
   if(!nome)throw'Escreva o nome do cliente.';if(!nums.length)throw'Coloque pelo menos um número.';if(z&&!/^\d{12,15}$/.test(z))throw'O WhatsApp precisa do DDD e do número completo.';
   const fora=nums.filter(n=>n<r.ini||n>fim(r));if(fora.length)throw'Não existe nesta rifa: '+lista(r,fora);
   const ja=nums.filter(n=>m.has(n)&&m.get(n).id!==id);if(ja.length)throw'Já vendido: '+ja.map(n=>f(r,n)+' ('+m.get(n).nome+')').join(', ');
   const v={ts:Date.now(),...(r.vendas[id]||{}),nome,fone,nums,pago:$('vP').checked};
   st.sel=[];mudar(r,r=>{r.vendas[id||uid()]=v});id?fecha():sheet('foto')}
 };
-document.addEventListener('click',x=>{const b=x.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.v)});
-document.addEventListener('submit',x=>{x.preventDefault();const s=x.target.dataset.s;if(!F[s])return;const er=x.target.querySelector('#err');er.textContent='';try{F[s](x.target)}catch(m){if(typeof m!=='string')throw m;er.textContent=m}});
+document.addEventListener('click',x=>{const b=x.target.closest('[data-a]');if(!b||b.disabled)return;const p=A[b.dataset.a](b.dataset.v);if(p?.then){b.disabled=true;p.catch(x=>{if(!x?.msg&&typeof x!=='string')console.error(x);toast(x?.msg||(typeof x==='string'?x:'Não deu certo. Tente de novo.'))}).finally(()=>b.disabled=false)}});
+document.addEventListener('submit',async x=>{x.preventDefault();const s=x.target.dataset.s;if(!F[s]||x.target.ocupado)return;const er=x.target.querySelector('#err');er.textContent='';x.target.ocupado=true;try{await F[s](x.target)}catch(m){er.textContent=typeof m==='string'?m:m?.msg||'Não deu certo. Tente de novo.';if(!er.isConnected&&$('err'))$('err').textContent=er.textContent;er.scrollIntoView({block:'nearest'});if(m instanceof Error)console.error(m)}finally{x.target.ocupado=false}});
+document.addEventListener('keydown',x=>{if(x.key==='Enter'&&x.target.id==='dig'&&st.sel.length){x.preventDefault();A.anota()}});
 document.addEventListener('input',x=>{const t=x.target,r=R();
+  if(t.id==='bR')$('lR').innerHTML=listaRif(t.value);
   if(t.id==='busca'){st.busca=t.value;$('lista').innerHTML=T.lista(r)}
   if(t.id==='res')resultado();if(t.id==='vS')total();
   if(t.id==='vN'&&!$('vF').value){const c=clientes(r).find(c=>c.nome===t.value);if(c)$('vF').value=c.fone}
-  if(t.id==='dig'){const m=mapa(r),q=ler(t.value),ok=q.filter(n=>n>=r.ini&&n<=fim(r)&&!m.has(n));st.sel=ok;const ja=q.filter(n=>m.has(n));$('digE').textContent=ja.length?'Já vendido: '+lista(r,ja):'';marca()}
+  if(t.id==='dig'){const m=mapa(r),q=ler(t.value),ok=q.filter(n=>n>=r.ini&&n<=fim(r)&&!m.has(n));st.sel=ok;const ja=q.filter(n=>m.has(n));const fo=q.filter(n=>n<r.ini||n>fim(r));$('digE').textContent=[ja.length&&'Já vendido: '+lista(r,ja),fo.length&&'Não existe: '+fo.join(', ')].filter(Boolean).join('. ');marca()}
   hot()});
 document.addEventListener('change',async x=>{const t=x.target;
   if(t.id==='nomes'){st.nomes=t.checked;foto()}
-  if(t.id==='troca'){st.rid=t.value;st.sel=[];render()}
-  if(t.id==='imp'&&t.files[0]){try{const j=JSON.parse(await t.files[0].text());if(j.talao!==1)throw 0;let q=0,ult;
+  if(t.id==='mL'&&t.files[0]){try{const i=new Image,u=URL.createObjectURL(t.files[0]);i.src=u;await i.decode();const k=Math.min(1,300/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);let d=c.toDataURL('image/webp',.85);if(d.length>120000)d=c.toDataURL('image/jpeg',.7);logoNova=d;$('mI').src=d;$('mI').hidden=false}catch{$('err').textContent='Não consegui abrir essa imagem. Tente uma foto JPG ou PNG.'}t.value=''}
+  if(t.id==='imp'&&t.files[0]){try{const fi=t.files[0],j=JSON.parse(await fi.text());t.value='';if(j.talao!==1)throw 0;let q=0,ult;
       for(const d of Object.values(j.docs)){if(!d?.vendas)continue;
         const n={id:'r'+uid(),criada:+d.criada||Date.now(),nome:String(d.nome),preco:+d.preco||0,total:Math.min(1000,+d.total||100),ini:d.ini?1:0,data:/^\d{4}-\d\d-\d\d$/.test(d.data)?d.data:'',obs:String(d.obs||''),vendas:{}};
         for(const v of Object.values(d.vendas))n.vendas[uid()]={nome:String(v.nome),fone:String(v.fone||''),nums:v.nums.map(Number),pago:!!v.pago,ts:+v.ts||Date.now(),cob:+v.cob||0};
@@ -328,12 +408,11 @@ document.addEventListener('change',async x=>{const t=x.target;
 });
 
 /* ---------- não perder o que estava digitado quando sai versão nova ---------- */
-const campos=()=>[...document.querySelectorAll('input,select,textarea')].filter(i=>i.id&&i.type!=='file').map(i=>[i.id,i.type==='checkbox'?i.checked:i.value]);
-function hot(){window.claude?.hot?.snapshot?.(()=>({st,c:campos()}))}
+const campos=()=>[...document.querySelectorAll('input,select,textarea')].filter(i=>i.id&&i.type!=='file'&&i.type!=='password').map(i=>[i.id,i.type==='checkbox'?i.checked:i.value]);
+function hot(){window.claude?.hot?.snapshot?.(()=>({st,vendo,c:campos()}))}
 let volta=null;
-function pronto(){const p=!ready;ready=true;render();
-  if(p&&volta?.st){const s=volta.st.sheet;Object.assign(st,volta.st,{sheet:null});render();if(s)sheet(...s);for(const[i,v]of volta.c||[]){const el=$(i);if(el)el.type==='checkbox'?el.checked=v:el.value=v}volta=null}}
-const go=d=>{volta=d;abrir()};
+function restaura(){if(!volta?.st)return;const s=volta.st.sheet;Object.assign(st,volta.st,{sheet:null});render();if(s)sheet(...s);for(const[i,v]of volta.c||[]){const el=$(i);if(el)el.type==='checkbox'?el.checked=v:el.value=v}volta=null}
+const go=d=>{volta=d;B=window.claude?.use?Previa:Servidor;B.iniciar()};
 window.claude?.hot?.ready?window.claude.hot.ready(go):go(null);
 if(!window.claude&&location.protocol==='https:'){document.head.append(Object.assign(document.createElement('link'),{rel:'manifest',href:'manifest.webmanifest'}));navigator.serviceWorker?.register('sw.js').catch(()=>{});navigator.storage?.persist?.()}
 }

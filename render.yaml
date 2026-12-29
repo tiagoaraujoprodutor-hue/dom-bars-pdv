@@ -1,0 +1,16 @@
+# Render > New > Blueprint > escolha este repositório
+services:
+  - type: web
+    name: talao-do-rifeiro
+    runtime: node
+    plan: starter # o disco que guarda os dados não existe no plano grátis
+    rootDir: rifa
+    buildCommand: node --version
+    startCommand: node server.js
+    healthCheckPath: /saude
+    disk: { name: dados, mountPath: /dados, sizeGB: 1 }
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: DADOS, value: /dados }
+      - { key: ADMIN_LOGIN, sync: false }
+      - { key: ADMIN_SENHA, sync: false }
