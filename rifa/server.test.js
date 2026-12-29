@@ -3,10 +3,10 @@ process.env.DADOS = fs.mkdtempSync(path.join(os.tmpdir(), 'talao-')); process.en
 let s, base;
 before(async () => { s = await require('./server.js').inicia(0); base = `http://127.0.0.1:${s.address().port}`; });
 after(() => { s.closeAllConnections(); s.close(); });
-const cli = () => { let ck = ''; return async (m, u, b, h = {}) => { const r = await fetch(base + '/api/' + u, { method: m, headers: { ...(b ? { 'content-type': 'application/json' } : {}), cookie: ck, ...h }, body: b && JSON.stringify(b) }); const c = r.headers.get('set-cookie'); if (c) ck = c.split(';')[0]; return { s: r.status, j: await r.json() }; }; };
+const cli = (area = '') => { let ck = ''; return async (m, u, b, h = {}) => { const r = await fetch(base + area + '/api/' + u, { method: m, headers: { ...(b ? { 'content-type': 'application/json' } : {}), cookie: ck, ...h }, body: b && JSON.stringify(b) }); const c = r.headers.get('set-cookie'); if (c) ck = c.split(';')[0]; return { s: r.status, j: await r.json() }; }; };
 const rifa = (id, vendas = {}) => ({ id, nome: 'Cesta', preco: 1000, total: 100, ini: 0, vendas });
 async function novo(adm, login, extra) { const r = await adm('POST', 'rifeiros', { nome: login, login, ...extra }); const c = cli(); A.equal((await c('POST', 'entrar', { login, senha: r.j.senha })).s, extra?.vence ? 403 : 200); return { id: r.j.id, senha: r.j.senha, c }; }
-const chefe = async () => { const a = cli(); A.equal((await a('POST', 'entrar', { login: 'Chefe ', senha: 'chefe-teste' })).s, 200); return a; };
+const chefe = async () => { const a = cli('/admin'); A.equal((await a('POST', 'entrar', { login: 'Chefe ', senha: 'chefe-teste' })).s, 200); return a; };
 
 test('sem login não passa', async () => { for (const u of ['docs', 'rifeiros', 'eu']) A.equal((await cli()('GET', u)).s, 401); });
 test('cada rifeiro só vê e só muda o que é dele', async () => {
@@ -42,4 +42,16 @@ test('usuário repetido, origem estranha e força bruta são recusados', async (
   const adm = await chefe(); await novo(adm, 'unico'); A.equal((await adm('POST', 'rifeiros', { nome: 'x', login: 'UNICO' })).s, 409); A.equal((await adm('POST', 'rifeiros', { nome: 'x', login: 'com espaço' })).s, 400);
   A.equal((await adm('POST', 'rifeiros', { nome: 'x', login: 'xis' }, { origin: 'https://mal.example' })).s, 403);
   let u; for (let i = 0; i < 11; i++) u = await cli()('POST', 'entrar', { login: 'unico', senha: 'errada' }); A.equal(u.s, 429);
+});
+test('entrada do administrador e do rifeiro são separadas', async () => {
+  const adm = await chefe(), r = await novo(adm, 'porta');
+  A.equal((await cli()('POST', 'entrar', { login: 'chefe', senha: 'chefe-teste' })).s, 401); A.equal((await cli('/admin')('POST', 'entrar', { login: 'porta', senha: r.senha })).s, 401);
+  const ck = (await fetch(base + '/api/entrar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ login: 'porta', senha: r.senha }) })).headers.get('set-cookie').split(';')[0];
+  for (const c of [ck, ck.replace('sessao=', 'sessao_adm=')]) A.equal((await fetch(base + '/admin/api/rifeiros', { headers: { cookie: c } })).status, 401);
+  for (const u of ['/', '/admin/']) A.equal((await fetch(base + u)).status, 200); A.equal((await fetch(base + '/admin', { redirect: 'manual' })).status, 302);
+});
+test('foto do prêmio: guarda, valida e não reenvia', async () => {
+  const adm = await chefe(), r = await novo(adm, 'foto'); await r.c('POST', 'senha', { atual: r.senha, nova: 'abcdef1' });
+  A.equal((await r.c('PUT', 'docs/f-r1', { dados: { foto: 'javascript:1' }, ver: 0 })).s, 400); A.equal((await r.c('PUT', 'docs/f-r1', { dados: { foto: 'data:image/jpeg;base64,AAAA' }, ver: 0 })).s, 200);
+  A.equal((await r.c('GET', 'docs')).j.docs[0].dados.foto.length, 27); A.ok(!('dados' in (await r.c('GET', 'docs?tem=f-r1:1')).j.docs[0])); A.equal((await adm('GET', 'rifeiros')).j.find(x => x.login === 'foto').rifas, 0);
 });

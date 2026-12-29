@@ -52,6 +52,7 @@ function validaConta(b) {
 function validaDoc(id, d) {
   if (!d || typeof d !== 'object' || Array.isArray(d)) throw erro(400, 'Dados inválidos.');
   if (id === 'cfg') return;
+  if (id.startsWith('f-')) { if (typeof d.foto !== 'string' || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(d.foto)) throw erro(400, 'Foto inválida.'); return; }
   if (d.id !== id || typeof d.nome !== 'string' || !d.nome || !Number.isInteger(d.preco) || d.preco <= 0 || !Number.isInteger(d.total) || d.total < 1 || d.total > 1000 || ![0, 1].includes(d.ini) || !d.vendas || typeof d.vendas !== 'object') throw erro(400, 'Rifa inválida.');
   const vistos = new Set();
   for (const v of Object.values(d.vendas)) {
@@ -65,28 +66,30 @@ function validaDoc(id, d) {
 }
 function resumo(id) {
   let rifas = 0, vendidos = 0;
-  for (const l of q.docs.all(id)) if (l.id !== 'cfg') { rifas++; for (const v of Object.values(JSON.parse(l.dados).vendas)) vendidos += v.nums.length; }
+  for (const l of q.docs.all(id)) if (l.id !== 'cfg' && !l.id.startsWith('f-')) { rifas++; for (const v of Object.values(JSON.parse(l.dados).vendas)) vendidos += v.nums.length; }
   return { rifas, vendidos };
 }
 const loginLivre = (login, id) => { const c = q.porLogin.get(login); if (c && c.id !== id) throw erro(409, 'Já existe alguém com esse usuário.'); };
 
+const COOKIE = { rifeiro: 'sessao', admin: 'sessao_adm' };
 const publicas = {
-  'POST entrar': async ({ b, ip, res, seguro }) => {
+  'POST entrar': async ({ b, ip, res, seguro, area }) => {
     const login = txt(b.login, 60).toLowerCase(), senha = typeof b.senha === 'string' ? b.senha.slice(0, 200) : '';
     if (travado('l:' + login, 10) || travado('i:' + ip, 40)) throw erro(429, 'Muitas tentativas. Espere 15 minutos e tente de novo.');
     const c = q.porLogin.get(login), ok = await confere(senha, c ? c.senha : await FALSO);
-    if (!c || !ok) { falhou('l:' + login); falhou('i:' + ip); throw erro(401, 'Usuário ou senha errados.'); }
+    if (!c || !ok || c.papel !== area) { // cada entrada só aceita o seu tipo de conta
+      falhou('l:' + login); falhou('i:' + ip); throw erro(401, 'Usuário ou senha errados.'); }
     falhas.delete('l:' + login);
     const m = bloqueio(c); if (m) throw erro(403, m);
     const t = C.randomBytes(32).toString('hex'), dias = 60;
     q.novaSessao.run(sha(t), c.id, Date.now() + dias * 864e5); q.acesso.run(Date.now(), c.id);
-    res.setHeader('set-cookie', `sessao=${t}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${dias * 86400}${seguro ? '; Secure' : ''}`);
+    res.setHeader('set-cookie', `${COOKIE[area]}=${t}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${dias * 86400}${seguro ? '; Secure' : ''}`);
     return publico(c);
   }
 };
 const logado = {
   'GET eu': ({ c }) => publico(c),
-  'POST sair': ({ c, res }) => { q.sai.run(c.token); res.setHeader('set-cookie', 'sessao=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0'); return {}; },
+  'POST sair': ({ c, res, area }) => { q.sai.run(c.token); res.setHeader('set-cookie', COOKIE[area] + '=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0'); return {}; },
   'POST senha': async ({ c, b }) => {
     if (travado('s:' + c.id, 10)) throw erro(429, 'Muitas tentativas. Espere 15 minutos e tente de novo.');
     if (typeof b.atual !== 'string' || !await confere(b.atual.slice(0, 200), c.senha)) { falhou('s:' + c.id); throw erro(400, 'A senha atual não confere.'); }
@@ -96,12 +99,12 @@ const logado = {
   }
 };
 const rifeiro = {
-  'GET docs': ({ c, url }) => url.searchParams.get('rev') === String(c.rev) ? { rev: c.rev, igual: true } : { rev: c.rev, docs: q.docs.all(c.id).map(d => ({ id: d.id, ver: d.ver, dados: JSON.parse(d.dados) })) },
+  'GET docs': ({ c, url }) => url.searchParams.get('rev') === String(c.rev) ? { rev: c.rev, igual: true } : { rev: c.rev, docs: q.docs.all(c.id).map(d => url.searchParams.getAll('tem').includes(d.id + ':' + d.ver) ? { id: d.id, ver: d.ver } : { id: d.id, ver: d.ver, dados: JSON.parse(d.dados) }) },
   'PUT docs/:id': ({ c, id, b }) => {
     validaDoc(id, b.dados);
     const at = q.doc.get(c.id, id)?.ver || 0;
     if (at !== (b.ver || 0)) throw erro(409, 'Outro aparelho mudou esta rifa.');
-    if (!at && q.qtd.get(c.id).n >= 300) throw erro(400, 'Limite de 300 rifas. Apague as antigas.');
+    if (!at && q.qtd.get(c.id).n >= 600) throw erro(400, 'Limite de 300 rifas. Apague as antigas.');
     q.poe.run(c.id, id, at + 1, JSON.stringify(b.dados)); return { ver: at + 1, rev: q.rev.get(c.id).rev };
   },
   'DELETE docs/:id': ({ c, id }) => { q.tira.run(c.id, id); return { rev: q.rev.get(c.id).rev }; }
@@ -132,20 +135,21 @@ const corpo = req => new Promise((ok, no) => {
   req.on('error', no);
 });
 async function api(req, res, url) {
-  const m = url.pathname.slice(5).match(/^([a-z]+)(?:\/([A-Za-z0-9-]{1,64}))?(?:\/([a-z]+))?$/); if (!m) throw erro(404, 'Não encontrado.');
+  const area = url.pathname.startsWith('/admin/') ? 'admin' : 'rifeiro';
+  const m = url.pathname.slice(area === 'admin' ? 11 : 5).match(/^([a-z]+)(?:\/([A-Za-z0-9-]{1,64}))?(?:\/([a-z]+))?$/); if (!m) throw erro(404, 'Não encontrado.');
   const rota = `${req.method} ${m[1]}${m[2] ? '/:id' : ''}${m[3] ? '/' + m[3] : ''}`;
   if (req.method !== 'GET') {
     const o = req.headers.origin; if (o && new URL(o).host !== req.headers.host) throw erro(403, 'Origem não permitida.');
     if (req.method !== 'DELETE' && !/^application\/json/.test(req.headers['content-type'] || '')) throw erro(415, 'Envie JSON.');
   }
-  const x = { res, url, id: m[2], b: req.method === 'GET' ? {} : await corpo(req), seguro: req.headers['x-forwarded-proto'] === 'https', ip: (req.headers['x-forwarded-for'] || '').split(',').pop().trim() || req.socket.remoteAddress };
+  const x = { res, url, area, id: m[2], b: req.method === 'GET' ? {} : await corpo(req), seguro: req.headers['x-forwarded-proto'] === 'https', ip: (req.headers['x-forwarded-for'] || '').split(',').pop().trim() || req.socket.remoteAddress };
   if (publicas[rota]) return publicas[rota](x);
-  const t = /(?:^|;\s*)sessao=([a-f0-9]{64})/.exec(req.headers.cookie || '')?.[1];
-  const c = x.c = t && q.sessao.get(sha(t), Date.now()); if (!c) throw erro(401, 'Entre de novo.', { sair: true });
+  const t = new RegExp(`(?:^|;\\s*)${COOKIE[area]}=([a-f0-9]{64})`).exec(req.headers.cookie || '')?.[1];
+  const c = x.c = t && q.sessao.get(sha(t), Date.now()); if (!c || c.papel !== area) throw erro(401, 'Entre de novo.', { sair: true });
   const bl = bloqueio(c); if (bl && rota !== 'POST sair') throw erro(403, bl, { sair: true });
   if (logado[rota]) return logado[rota](x);
   if (c.trocar) throw erro(403, 'Troque a senha antes de continuar.');
-  const mapa = c.papel === 'admin' ? admin : rifeiro;
+  const mapa = area === 'admin' ? admin : rifeiro;
   if (!mapa[rota]) throw erro(404, 'Não encontrado.');
   return mapa[rota](x);
 }
@@ -153,7 +157,7 @@ async function api(req, res, url) {
 const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
 const hashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${C.createHash('sha256').update(m[1]).digest('base64')}'`).join(' ');
 const CSP = `default-src 'none'; script-src 'self' ${hashes}; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`;
-const arquivos = { '/': [Buffer.from(html), 'text/html; charset=utf-8'] };
+const arquivos = { '/': [Buffer.from(html), 'text/html; charset=utf-8'] }; arquivos['/admin/'] = arquivos['/'];
 for (const [f, t] of [['sw.js', 'text/javascript'], ['manifest.webmanifest', 'application/manifest+json'], ['icon-192.png', 'image/png'], ['icon-512.png', 'image/png']]) arquivos['/' + f] = [fs.readFileSync(path.join(__dirname, f)), t];
 
 const servidor = http.createServer(async (req, res) => {
@@ -163,7 +167,8 @@ const servidor = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://x');
     if (url.pathname === '/saude') return manda(200, { ok: true });
-    if (url.pathname.startsWith('/api/')) return manda(200, await api(req, res, url));
+    if (url.pathname === '/admin') { res.writeHead(302, { location: '/admin/' }); return res.end(); }
+    if (/^\/(admin\/)?api\//.test(url.pathname)) return manda(200, await api(req, res, url));
     const a = arquivos[url.pathname]; if (!a || !['GET', 'HEAD'].includes(req.method)) return manda(404, { erro: 'Não encontrado.' });
     res.writeHead(200, { 'content-type': a[1], 'content-security-policy': CSP }); res.end(a[0]);
   } catch (e) { if (!e.status) console.error(e); if (!res.headersSent) manda(e.status || 500, { erro: e.status ? e.message : 'Erro no servidor. Tente de novo.', ...e.extra }); }
@@ -182,7 +187,7 @@ async function inicia(porta = process.env.PORT || 3000) {
     console.log(`Administrador criado. Usuário: ${login}${dada ? '' : `  Senha provisória: ${senha}`}`);
   }
   const tenta = () => { try { copia(); } catch (e) { console.error('Cópia diária falhou:', e.message); } }; tenta(); setInterval(tenta, 36e5).unref();
-  await new Promise(r => servidor.listen(porta, r)); console.log('Talão no ar na porta ' + servidor.address().port); return servidor;
+  await new Promise(r => servidor.listen(porta, r)); console.log(`Talão no ar na porta ${servidor.address().port}. Rifeiros: /  Administrador: /admin`); return servidor;
 }
 module.exports = { inicia };
 if (require.main === module) inicia();

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Talão do rifeiro</title>
-<meta name="claude:search" content="Aplicativo de controle de rifa para vários rifeiros. O administrador cadastra cada rifeiro, com vencimento de acesso, e cada um cuida só das próprias rifas. O rifeiro marca os números vendidos, anota cliente e pagamento, manda cobrança pronta no WhatsApp com Pix e gera a foto dos números disponíveis. Visual de talão de rifa em papel rosa e tinta azul. Também: controle de rifa, cartela, sorteio, bilhetes.">
+<meta name="claude:search" content="Aplicativo de controle de rifa para vários rifeiros. O administrador cadastra cada rifeiro, com vencimento de acesso, e cada um cuida só das próprias rifas. O rifeiro marca os números vendidos, anota cliente e pagamento, manda cobrança pronta no WhatsApp com Pix e gera a cartela para postar, com foto do prêmio, data do sorteio, marca e números disponíveis, nas cores da foto. Também: controle de rifa, cartela, sorteio, bilhetes.">
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <meta name="theme-color" content="#ffb3c4">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,800&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#11132f);--ink:light-dark(#1b1f78,#eef0ff);--soft:light-dark(#5a5d8f,#b3b7e0);--band:light-dark(#ffb3c4,#56203a);--line:light-dark(#c9cbe6,#3a3e73);--pago:light-dark(#1b1f78,#8f9bff);--pagoT:light-dark(#fff,#11132f);--deve:#ffd60a;--deveT:#1b1f78;--field:light-dark(#fff,#1a1d45);--red:light-dark(#c4122f,#ff8a9c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -18,7 +18,7 @@ header .top{display:flex;justify-content:space-between;gap:12px;align-items:cent
 .figs{display:flex;justify-content:space-between;gap:10px;margin-top:10px}.figs div{flex:none}
 .figs b{display:block;white-space:nowrap;font:700 clamp(20px,6vw,34px)/1.05 "Barlow Condensed",sans-serif}
 .figs span,.s{font-size:14px}.s{color:var(--soft)}
-.bar{display:flex;height:10px;margin-top:10px;background:var(--bg);border-radius:3px;overflow:hidden}.bar i{display:block}
+.bar{display:flex;height:10px;margin-top:10px;background:var(--bg);border-radius:3px;overflow:hidden}.bar i{display:block}header.v{background:var(--b);color:#fff;--ink:#fff;--bg:#ffffff40;--pago:#fff}
 main{padding-block:18px}
 button,.btn,input,select,textarea{font:inherit;color:inherit}
 button,.btn{min-height:46px;padding:9px 16px;border:2px solid var(--ink);border-radius:6px;background:none;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
@@ -47,7 +47,7 @@ nav button{border:0;border-radius:0;min-height:50px;padding:4px}nav [aria-curren
 dialog{width:min(560px,calc(100% - 16px));max-width:none;max-height:calc(100dvh - 16px);margin:8px auto auto;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:20px 16px 28px;overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:#0b0d2bb3}
 @media(min-width:700px){dialog{margin:auto;border-radius:14px;padding:24px}}
-dialog form>.hd{display:flex;justify-content:space-between;gap:12px;align-items:center;position:sticky;top:-20px;margin:-20px -16px 0;padding:14px 16px 10px;background:var(--bg);z-index:1}dialog .hd h2{overflow-wrap:anywhere}dialog .hd button{flex:none}@media(min-width:700px){dialog form>.hd{top:-24px;margin:-24px -24px 0;padding:18px 24px 10px}}.nb{white-space:nowrap}.entra{max-width:420px;margin:auto}#pend{background:var(--deve);color:var(--deveT);font-weight:700;padding:8px 0}.logo{display:block;max-width:120px;max-height:120px;margin-top:10px}
+dialog form>.hd{display:flex;justify-content:space-between;gap:12px;align-items:center;position:sticky;top:-20px;margin:-20px -16px 0;padding:14px 16px 10px;background:var(--bg);z-index:1}dialog .hd h2{overflow-wrap:anywhere}dialog .hd button{flex:none}@media(min-width:700px){dialog form>.hd{top:-24px;margin:-24px -24px 0;padding:18px 24px 10px}}.nb{white-space:nowrap}.entra{max-width:420px;margin:auto}#pend{background:var(--deve);color:var(--deveT);font-weight:700;padding:8px 0}.thumb{flex:none;width:58px;height:58px;object-fit:cover;border-radius:6px}.top h1{flex:1}.pre{display:block;width:100%;max-height:220px;object-fit:cover;border-radius:6px;margin-top:8px}input[type=range]{padding:0;border:0;background:none;accent-color:var(--ink)}.cores{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.cores button{width:64px;height:46px;padding:0;overflow:hidden;border:2px solid var(--line)}.cores button[aria-pressed=true]{outline:3px solid var(--red);outline-offset:2px}.cores i{flex:1;height:100%}.falta{border:2px solid var(--deve);border-radius:6px;padding:12px;margin-top:12px}.logo{display:block;max-width:120px;max-height:120px;margin-top:10px}
 .err{color:var(--red);font-weight:700;margin-top:10px}.err:empty{display:none}
 .foto{display:block;width:100%;height:auto;margin-top:14px;border-radius:6px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--field);border:2px solid var(--line);border-radius:6px;padding:12px;margin:12px 0 0}
@@ -57,7 +57,7 @@ section+section{margin-top:28px;padding-top:22px;border-top:2px solid var(--ink)
 [hidden]{display:none!important}
 </style></head><body>
 <div id="pend" role="status" hidden><div class="w"></div></div><header><div class="w" id="head"><h1>Talão do rifeiro</h1></div></header>
-<div id="topo"><nav hidden id="nav"><div class="w"><button data-a="tab" data-v="numeros">Números</button><button data-a="tab" data-v="clientes">Clientes</button><button data-a="tab" data-v="foto">Foto</button><button data-a="tab" data-v="rifa">Ajustes</button></div></nav><div id="pick" role="status" hidden></div></div>
+<div id="topo"><nav hidden id="nav"><div class="w"><button data-a="tab" data-v="numeros">Números</button><button data-a="tab" data-v="clientes">Clientes</button><button data-a="tab" data-v="foto">Cartela</button><button data-a="tab" data-v="rifa">Ajustes</button></div></nav><div id="pick" role="status" hidden></div></div>
 <main class="w" id="main"><p>Abrindo…</p></main>
 <dialog id="dlg"></dialog><div id="toast" popover="manual" role="status"></div>
 <script>
@@ -82,6 +82,7 @@ Quando pagar, me manda o comprovante aqui que eu já confirmo seus números.`;
 const TIPOS={telefone:'telefone',cpf:'CPF',cnpj:'CNPJ',email:'e-mail',aleatoria:'chave aleatória'};
 
 /* ---------- dados: cada rifa é um documento; cfg guarda Pix e mensagem ---------- */
+const ADM=/\/admin\/?$/.test(location.pathname);
 let docs={},vers={},B=null,eu=null,tela='abrindo',ready=false,vendo=null;
 const vazio=()=>{docs={};vers={};ready=false};
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -107,9 +108,9 @@ const Servidor={login:true,rev:-1,mex:0,
       for(const[id,x]of Object.entries(p)){if((vers[id]||0)!==x.ver){toast('Uma mudança feita sem internet não entrou, porque outro aparelho mexeu na mesma rifa.');continue}x.dados?docs[id]=x.dados:delete docs[id];this.gravar(id)}
       ready=true;guarda()}
     render()},
-  async puxar(){const quem=eu.id,m=this.mex,j=await api('GET','docs?rev='+this.rev);if(eu?.id!==quem||j.igual||m!==this.mex)return false;
+  async puxar(){const quem=eu.id,m=this.mex,j=await api('GET','docs?rev='+this.rev+Object.keys(docs).filter(k=>k.startsWith('f-')&&vers[k]).map(k=>'&tem='+k+':'+vers[k]).join(''));if(eu?.id!==quem||j.igual||m!==this.mex)return false;
     if(Object.values(fila).some(x=>x.on||x.sujo))return false;
-    this.rev=j.rev;docs={};vers={};for(const d of j.docs){docs[d.id]=d.dados;vers[d.id]=d.ver}return true},
+    const velho=docs;this.rev=j.rev;docs={};vers={};for(const d of j.docs){docs[d.id]=d.dados||velho[d.id];vers[d.id]=d.ver}return true},
   gravar(id){this.mex++;const f=fila[id]??={};f.sujo=true;guarda();if(!f.on)this.envia(id,f)},
   async envia(id,f){f.on=true;const quem=eu?.id,F0=fila;
     while(f.sujo&&F0===fila){f.sujo=false;const d=docs[id]?clone(docs[id]):null;
@@ -129,7 +130,7 @@ const Previa={login:false,col:null,solta:null,
   async iniciar(){const[db,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]).catch(()=>[]);const id=await u?.id?.();
     if(!db||!id){$('main').innerHTML='<p>Não consegui abrir seus dados nesta tela. Entre na sua conta do Claude e abra de novo.</p>';return}
     this.db=db;this.raiz='data/users/'+id;this.rc=db.collection(this.raiz+'/lists/rifeiros');
-    if(volta?.vendo){vendo=volta.vendo;this.abrir(vendo)}else{tela='admin';await carregaRifeiros();render()}},
+    await carregaRifeiros();if(volta?.vendo)this.abrir(volta.vendo);else{tela=volta?.tela==='admin'?'admin':'portas';render()}},
   abrir(r){vendo=r;vazio();fila={};tela='app';this.solta?.();$('nav').hidden=true;$('main').innerHTML='<p>Abrindo…</p>';
     const col=this.col=this.db.collection(r.id==='eu'?this.raiz:this.raiz+'/lists/w_'+r.id);
     const t=setTimeout(()=>{if(!ready)$('main').innerHTML='<p>Ainda sem resposta. Confira a internet; as rifas aparecem assim que conectar.</p>'},10000);
@@ -157,10 +158,12 @@ const R=()=>docs[st.rid]?.vendas?docs[st.rid]:rifas()[0];
 /* ---------- regras da rifa ---------- */
 const st={rid:null,tab:'numeros',sel:[],filtro:'deve',busca:'',nomes:false,sheet:null};
 const fim=r=>r.ini+r.total-1;
-const f=(r,n)=>String(n).padStart(Math.max(2,String(fim(r)).length),'0');
+const vira=r=>!!r.zero&&r.ini===1&&/^10+$/.test(r.total);
+const larg=r=>vira(r)?String(r.total).length-1:Math.max(2,String(fim(r)).length);
+const f=(r,n)=>vira(r)&&n===r.total?'0'.repeat(larg(r)):String(n).padStart(larg(r),'0');
 const lista=(r,a)=>[...a].sort((x,y)=>x-y).map(n=>f(r,n)).join(', ');
 const mapa=r=>{const m=new Map;for(const[id,v]of Object.entries(r.vendas))for(const n of v.nums)m.set(n,{id,...v});return m};
-const ler=t=>[...new Set((t.match(/\d+/g)||[]).map(Number))];
+const ler=(t,r)=>[...new Set((t.match(/\d+/g)||[]).map(Number).map(n=>!n&&r&&vira(r)?r.total:n))];
 const conta=r=>{let p=0,d=0;for(const v of Object.values(r.vendas))v.pago?p+=v.nums.length:d+=v.nums.length;return{p,d,l:r.total-p-d}};
 const chaveCli=v=>zap(v.fone)||sem(v.nome).trim().toLowerCase();
 const clientes=r=>{const g={};for(const[id,v]of Object.entries(r.vendas)){const c=g[chaveCli(v)]??={k:chaveCli(v),nome:v.nome,fone:v.fone,vs:[],deve:[],pagos:[],cob:0};c.vs.push(id);(v.pago?c.pagos:c.deve).push(...v.nums);c.fone||=v.fone;c.cob=Math.max(c.cob,v.cob||0)}return Object.values(g).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'))};
@@ -206,16 +209,16 @@ lista(r){const q=sem(st.busca).toLowerCase().trim();
   <p>${c.deve.length?'Devendo: <b>'+lista(r,c.deve)+'</b>':''}${c.deve.length&&c.pagos.length?'<br>':''}${c.pagos.length?'Pagos: '+lista(r,c.pagos):''}</p>
   <p class="s">${c.fone?e(c.fone):'sem WhatsApp anotado'}${c.deve.length?' · '+quando(c.cob):''}</p>
   <div class="row mt">${c.deve.length?`<button class="y" data-a="cobrar" data-v="${e(c.k)}">Cobrar</button><button class="p" data-a="pagou" data-v="${e(c.k)}">Pagou</button>`:''}<button data-a="verCli" data-v="${e(c.k)}">Ver</button></div></div>`).join('')},
-foto(r){return `<h2>Foto dos disponíveis</h2>${T.fotoCorpo(r)}`},
-fotoCorpo(r){return `<img class="foto" id="img" alt="Cartela de ${e(r.nome)} com ${conta(r).l} números disponíveis"><p class="s" style="margin-top:8px">No celular, também dá para segurar o dedo na foto e salvar ou compartilhar.</p>
+foto(r){const mk=cfg().marca,fl=[!fotoDe(r)&&['a foto do prêmio','visual','Colocar foto'],!r.data&&['a data do sorteio','form','Colocar data'],!mk?.nome&&['a sua marca','marca','Colocar marca']].filter(Boolean);return `<h2>Cartela para postar</h2>${fl.length?`<div class="falta"><p>Para vender mais, falta ${fl.map(x=>x[0]).join(', ').replace(/, ([^,]*)$/,' e $1')}.</p><div class="row" style="margin-top:8px">${fl.map(x=>`<button data-a="${x[1]}">${x[2]}</button>`).join('')}</div></div>`:''}<div class="row mt"><button data-a="visual">Mudar foto e cores</button></div>${T.fotoCorpo(r)}`},
+fotoCorpo(r){return `<img class="foto" id="img" alt="Cartela de ${e(r.nome)}, com ${conta(r).l} números disponíveis"><p class="s" style="margin-top:8px">No celular, também dá para segurar o dedo na foto e salvar ou compartilhar.</p>
   <div class="row mt"><button class="y" data-a="share" id="bShare" hidden>Mandar no WhatsApp</button><button class="p" data-a="copiaFoto">Copiar foto</button><button data-a="baixa">Baixar</button><button data-a="copiaLista">Copiar em texto</button></div>
   ${r.total<=100?`<label class="ck"><input type="checkbox" id="nomes" ${st.nomes?'checked':''}> Mostrar na foto o nome de quem comprou</label>`:''}`},
-rifa(r){const p=cfg().pix;return `<section><h2>${e(r.nome)}</h2><p>${r.total} números, de ${f(r,r.ini)} a ${f(r,fim(r))}, ${brl(r.preco)} cada.${r.data?' Sorteio em '+dbr(r.data)+'.':''}${r.obs?'<br>'+e(r.obs):''}</p>
+rifa(r){const p=cfg().pix;return `<section><h2>${e(r.nome)}</h2><p>${r.total} números, de ${f(r,r.ini)} a ${f(r,fim(r))}, ${brl(r.preco)} cada.${r.data?' Sorteio em '+dbr(r.data)+'.':''}${r.p2?'<br>2º prêmio: '+e(r.p2):''}${r.p3?'<br>3º prêmio: '+e(r.p3):''}${r.obs?'<br>'+e(r.obs):''}</p>
   <div class="row mt"><button data-a="form">Editar rifa</button><button class="p" data-a="nova">Nova rifa</button><button class="d" data-a="apagar">Apagar rifa</button></div>
   </section>
   <section><h2>Resultado do sorteio</h2><label for="res">Número sorteado (aceita o da Loteria Federal inteiro)<input id="res" inputmode="numeric" autocomplete="off"></label><p id="resT" class="mt" role="status"></p></section>
   <section><h2>Seu Pix</h2><p>${p?`${TIPOS[p.tipo]}: <b>${e(p.chave)}</b><br>${e(p.nome)}, ${e(p.cidade)}`:'Nenhuma chave cadastrada. Sem ela, a cobrança sai sem Pix.'}</p><div class="row mt"><button data-a="pix">${p?'Trocar Pix':'Cadastrar Pix'}</button><button data-a="msg">Editar mensagem de cobrança</button></div></section>
-  <section><h2>Sua marca na foto</h2>${logoOk()?`<img class="logo" alt="Sua logo" src="${e(logoOk())}">`:''}<p>${cfg().marca?.nome?`<b>${e(cfg().marca.nome)}</b>${cfg().marca.fone?'<br>'+e(cfg().marca.fone):''}`:'Coloque sua logo, nome e WhatsApp para sair em toda foto.'}</p><div class="row mt"><button data-a="marca">${cfg().marca?'Mudar marca':'Colocar marca'}</button></div></section>
+  <section><h2>Sua marca na foto</h2>${logoOk()?`<img class="logo" alt="Sua logo" src="${e(logoOk())}">`:''}<p>${cfg().marca?.nome?`<b>${e(cfg().marca.nome)}</b>${contatos().length?'<br>'+e(contatos().join(' · ')):''}`:'Coloque sua logo, nome e WhatsApp para sair em toda foto.'}</p><div class="row mt"><button data-a="marca">${cfg().marca?'Mudar marca':'Colocar marca'}</button></div></section>
   ${B.login?`<section><h2>Sua conta</h2><p>${e(eu.nome)}, usuário <b>${e(eu.login)}</b>${eu.vence?'<br>Acesso até '+dbr(eu.vence):''}</p><div class="row mt"><button data-a="senha">Trocar senha</button><button data-a="sair">Sair</button></div></section>`:''}
   <section><h2>Cópia de segurança</h2><p>Guarda todas as rifas, clientes e pagamentos num arquivo.</p><div class="row mt"><button data-a="backup">Salvar cópia</button><label class="btn" style="margin:0" for="imp">Abrir uma cópia</label></div><input id="imp" type="file" accept=".json,application/json" hidden></section>`}
 };
@@ -223,23 +226,31 @@ const fPix=()=>{const p=cfg().pix||{tipo:'telefone'};return `<div class="two"><l
 const lePix=()=>{const tipo=$('pxT').value,ch=$('pxC').value,nome=$('pxN').value.trim(),cidade=$('pxM').value.trim();
   const chave=normChave(tipo,ch);if(!chave)throw`Essa chave não parece ser ${TIPOS[tipo]}. Confira o tipo e os dígitos.`;
   if(!sem(nome).replace(/[^A-Za-z]/g,'')||!sem(cidade).replace(/[^A-Za-z]/g,''))throw'Preencha o nome de quem recebe e a cidade: o Pix copia e cola precisa dos dois.';return{tipo,chave,nome,cidade}};
+let fotoNova;const fotoDe=r=>{const d=r&&docs['f-'+r.id]?.foto;return typeof d==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(d)?d:''};
+const campoFoto=r=>{fotoNova=fotoDe(r);return`<img class="pre" id="fI" alt="Foto do prêmio" src="${e(fotoNova)}" ${fotoNova?'':'hidden'}><div class="row" style="margin-top:8px"><label class="btn" style="margin:0" for="fE">Escolher foto</label><button type="button" data-a="tiraFoto" id="fT" ${fotoNova?'':'hidden'}>Tirar foto</button></div><input id="fE" type="file" accept="image/*" hidden>`};
+const salvaFoto=async r=>{const k='f-'+r.id;if(fotoNova===fotoDe(r))return;if(fotoNova){docs[k]={foto:fotoNova};r.cor=(await paletas(fotoNova))[0]}else{delete docs[k];r.cor=null}r.pos=50;delete r.zoom;gravar(k)};
 const fRifa=r=>`<label for="rN">Prêmio ou nome da rifa<input id="rN" required maxlength="60" placeholder="Ex.: Cesta de Natal" value="${e(r?.nome)}"></label>
  <div class="two"><label for="rP">Valor do número<input id="rP" required inputmode="decimal" placeholder="10,00" value="${r?(r.preco/100).toFixed(2).replace('.',','):''}"></label>
  <label for="rQ">Quantos<select id="rQ">${[...new Set([25,50,100,200,300,500,1000,r?.total||100])].sort((a,b)=>a-b).map(n=>`<option ${n===(r?.total||100)?'selected':''}>${n}</option>`).join('')}</select></label>
- <label for="rI">Começa em<select id="rI"><option value="0">00</option><option value="1" ${r?.ini?'selected':''}>01</option></select></label>
+ <label for="rI">Começa em<select id="rI"><option value="z" ${!r||r.zero?'selected':''}>01, termina em 00</option><option value="0" ${r&&!r.ini?'selected':''}>00</option><option value="1" ${r?.ini&&!r.zero?'selected':''}>01</option></select></label>
  <label for="rD">Data do sorteio<input id="rD" type="date" value="${e(r?.data)}"></label></div>
- <label for="rO">Observação que sai na foto (opcional)<input id="rO" maxlength="80" placeholder="Ex.: Sorteio pela Loteria Federal" value="${e(r?.obs)}"></label>`;
-const logoOk=()=>{const l=cfg().marca?.logo;return typeof l==='string'&&/^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(l)?l:''};
+ <label for="rS">Sorteio por<input id="rS" maxlength="24" placeholder="Ex.: Federal" value="${e(r?r.por:'Federal')}"></label>
+ <div class="two"><label for="r2">2º prêmio (opcional)<input id="r2" maxlength="40" placeholder="Ex.: R$ 100" value="${e(r?.p2)}"></label><label for="r3">3º prêmio (opcional)<input id="r3" maxlength="40" value="${e(r?.p3)}"></label></div>
+ <label for="rO">Aviso que sai na cartela (opcional)<input id="rO" maxlength="110" placeholder="Ex.: Pagamento até 19h do dia do sorteio" value="${e(r?.obs)}"></label>
+ <p class="mt" style="font-weight:600">Foto do prêmio</p><p class="s">Vira a identidade da cartela: as cores saem dela.</p>${campoFoto(r)}`;
+const contatos=()=>[cfg().marca?.insta,cfg().marca?.fone].filter(Boolean);
+var logoOk=()=>{const l=cfg().marca?.logo;return typeof l==='string'&&/^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(l)?l:''};
 let logoNova;
 const box=(t,b,ok,submit)=>`<form data-s="${submit}" novalidate><div class="hd"><h2>${t}</h2><button type="button" data-a="fecha">Fechar</button></div>${b}<p class="err" id="err" role="alert"></p>${ok?`<div class="row mt"><button class="p">${ok}</button></div>`:''}</form>`;
 const S={
 form:id=>{const r=docs[id];return box(r?'Editar rifa':'Nova rifa',fRifa(r)+(r||cfg().pix?'':'<h3 style="margin-top:22px">Para cobrar com Pix</h3>'+fPix()),r?'Salvar':'Criar rifa','rifa')},
-marca:()=>{logoNova=logoOk();const m=cfg().marca||{};return box('Sua marca na foto',`<label for="mN">Nome<input id="mN" maxlength="40" value="${e(m.nome)}" placeholder="Ex.: Rifas do Zé"></label><label for="mF">WhatsApp ou Instagram<input id="mF" maxlength="40" value="${e(m.fone)}"></label><p class="mt" style="font-weight:600">Logo</p><img class="logo" id="mI" alt="Logo escolhida" src="${e(logoNova)}" ${logoNova?'':'hidden'}><div class="row" style="margin-top:8px"><label class="btn" style="margin:0" for="mL">Escolher imagem</label><button type="button" data-a="tiraLogo">Tirar logo</button></div><input id="mL" type="file" accept="image/*" hidden>`,'Salvar marca','marca')},
+marca:()=>{logoNova=logoOk();const m=cfg().marca||{};return box('Sua marca na foto',`<label for="mN">Nome<input id="mN" maxlength="40" value="${e(m.nome)}" placeholder="Ex.: Rifas do Zé"></label><div class="two"><label for="mF">WhatsApp<input id="mF" type="tel" maxlength="24" placeholder="71 91234-5678" value="${e(m.fone)}"></label><label for="mG">Instagram<input id="mG" maxlength="32" autocapitalize="none" spellcheck="false" placeholder="@suarifa" value="${e(m.insta)}"></label></div><p class="mt" style="font-weight:600">Logo</p><img class="logo" id="mI" alt="Logo escolhida" src="${e(logoNova)}" ${logoNova?'':'hidden'}><div class="row" style="margin-top:8px"><label class="btn" style="margin:0" for="mL">Escolher imagem</label><button type="button" data-a="tiraLogo">Tirar logo</button></div><input id="mL" type="file" accept="image/*" hidden>`,'Salvar marca','marca')},
+visual:()=>{const r=R();visu={cor:r.cor||CLASSICA,pos:r.pos??50,zoom:r.zoom};return box('Visual da cartela',campoFoto(r)+`<label for="vPos" id="vPosL">Posição da foto<input id="vPos" type="range" min="0" max="100" value="${+visu.pos}"></label><label for="vZ" id="vZL">Tamanho da foto<input id="vZ" type="range" min="0" max="100" value="0"></label><p class="mt" style="font-weight:600">Cores</p><div class="cores" id="vCor"></div><img class="foto" id="vPre" alt="Como a cartela vai ficar">`,'Salvar visual','visual')},
 trocaRifa:()=>box('Suas rifas',rifas().map(x=>`<div class="row mt"><button type="button" class="${x===R()?'p':''}" data-a="abreRifa" data-v="${e(x.id)}">${e(x.nome)}</button></div>`).join('')+'<div class="row mt"><button type="button" class="y" data-a="nova">Nova rifa</button></div>'),
 senha:()=>box('Trocar senha',fSenha(),'Salvar senha','senha'),
 rifeiro:id=>{const x=equipe.find(x=>x.id===id);if(id&&!x)return null;return box(x?'Ficha do rifeiro':'Novo rifeiro',`<label for="fN">Nome<input id="fN" maxlength="60" autocomplete="off" value="${e(x?.nome)}"></label><label for="fL">Usuário para entrar<input id="fL" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Ex.: rifasdoze" value="${e(x?.login)}"></label><div class="two"><label for="fF">WhatsApp com DDD<input id="fF" type="tel" autocomplete="off" value="${e(x?.fone)}"></label><label for="fV">Acesso até<input id="fV" type="date" value="${e(x?x.vence:mais30())}"></label></div><p class="s" style="margin-top:6px">Sem data, o acesso não vence.</p>${x?`<label class="ck"><input id="fA" type="checkbox" ${x.ativo?'checked':''}> Acesso liberado</label>`:''}`,x?'Salvar':'Cadastrar','rifeiro')+(x?`<div class="row mt">${B.login?`<button data-a="novaSenha" data-v="${e(id)}">Gerar nova senha</button>`:''}<button class="d" data-a="apagarRif" data-v="${e(id)}">Apagar rifeiro</button></div>`:'')},
 apagarRif:id=>{const x=equipe.find(x=>x.id===id);return x?box('Apagar '+e(x.nome)+'?','<p class="mt">Some com a conta, todas as rifas e os clientes dele. Não dá para desfazer. Para só cortar o acesso, desmarque "Acesso liberado" na ficha.</p><div class="row mt"><button type="button" class="d" data-a="apagaRifJa" data-v="'+e(id)+'">Apagar tudo</button><button type="button" data-a="fecha">Manter</button></div>'):null},
-acesso:(x,senha)=>{const t=`Oi, ${x.nome.split(' ')[0]}! Seu acesso ao Talão do rifeiro está pronto.\n\nEntre em: ${location.origin+location.pathname}\nUsuário: ${x.login}\nSenha provisória: ${senha}\n\nNo primeiro acesso você escolhe a sua senha.`;return box('Acesso de '+e(x.nome),`<p class="mt">A senha aparece só agora. Mande para o rifeiro antes de fechar.</p><pre>${e(t)}</pre><div class="row mt"><a class="btn y" target="_blank" rel="noopener" href="${e(wa(x.fone,t))}">Mandar no WhatsApp</a><button type="button" class="p" data-a="copiaMsg">Copiar</button></div>`)},
+acesso:(x,senha)=>{const t=`Oi, ${x.nome.split(' ')[0]}! Seu acesso ao Talão do rifeiro está pronto.\n\nEntre em: ${new URL('../',location.href).href}\nUsuário: ${x.login}\nSenha provisória: ${senha}\n\nNo primeiro acesso você escolhe a sua senha.`;return box('Acesso de '+e(x.nome),`<p class="mt">A senha aparece só agora. Mande para o rifeiro antes de fechar.</p><pre>${e(t)}</pre><div class="row mt"><a class="btn y" target="_blank" rel="noopener" href="${e(wa(x.fone,t))}">Mandar no WhatsApp</a><button type="button" class="p" data-a="copiaMsg">Copiar</button></div>`)},
 pix:()=>box('Seu Pix',fPix(),'Salvar Pix','pix'),
 msg:()=>box('Mensagem de cobrança',`<label for="mT">Texto<textarea id="mT">${e(cfg().msg||MSG)}</textarea></label><p class="s mt">Trocados sozinhos em cada cobrança: {nome} {rifa} {numeros} {valor} {tipo} {chave} {recebedor} {sorteio} {copiaecola}</p><div class="row mt"><button type="button" data-a="msgPad">Voltar ao texto original</button></div>`,'Salvar mensagem','msg'),
 venda:a=>{const r=R(),v=a?r.vendas[a]:null;const nomes=clientes(r);return box(v?'Editar anotação':'Anotar cliente',`<label for="vN">Nome do cliente<input id="vN" list="cl" autocomplete="off" maxlength="60" value="${e(v?.nome)}"></label><datalist id="cl">${nomes.map(c=>`<option value="${e(c.nome)}">`).join('')}</datalist>
@@ -258,27 +269,30 @@ apagar:()=>box('Apagar esta rifa?',`<p class="mt">Some com <b>${e(R().nome)}</b>
 const fSenha=()=>`<label for="sA">Senha atual<input id="sA" type="password" autocomplete="current-password"></label><label for="sN">Senha nova, com 6 ou mais caracteres<input id="sN" type="password" autocomplete="new-password"></label><label for="sR">Repita a senha nova<input id="sR" type="password" autocomplete="new-password"></label>`;
 /* telas só de leitura acompanham o que chega de outro aparelho; formulário aberto não é mexido */
 function atualizaSheet(){if(st.sheet&&['ver','verCli'].includes(st.sheet[0])&&$('dlg').open)sheet(...st.sheet)}
-function sheet(n,...a){const h=S[n](...a);if(!h)return fecha();st.sheet=[n,...a];$('dlg').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;if($('vT'))total();if($('img'))foto();hot()}
+function sheet(n,...a){const h=S[n](...a);if(!h)return fecha();st.sheet=[n,...a];$('dlg').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;if($('vT'))total();if($('img'))foto();if($('vPre'))mudaVisual();hot()}
 function fecha(){st.sheet=null;if($('dlg').open)$('dlg').close();$('dlg').innerHTML='';hot()}
 $('dlg').addEventListener('close',()=>{if($('dlg').open)return;if(st.sheet){st.sheet=null;$('dlg').innerHTML=''}if(st.tab==='foto'&&R())foto()});
-function total(){const r=R(),q=ler($('vS').value).length;$('vT').textContent=q?brl(q*r.preco):''}
+function total(){const r=R(),q=ler($('vS').value,r).length;$('vT').textContent=q?brl(q*r.preco):''}
 let tt;function toast(m,undo){const t=$('toast');t.innerHTML=`<span>${e(m)}</span>`;if(undo){const b=document.createElement('button');b.textContent='Desfazer';b.onclick=()=>{t.hidePopover();undo()};t.append(b)}
   if(t.matches(':popover-open'))t.hidePopover();($('dlg').open&&undo==null?$('dlg'):document.body).append(t);t.style.top=($('dlg').open?80:Math.max(10,$('nav').hidden?10:$('topo').getBoundingClientRect().bottom+8))+'px';t.showPopover();clearTimeout(tt);tt=setTimeout(()=>{if(t.matches(':popover-open'))t.hidePopover()},undo?7000:3500)}
 /* o toast volta ao body antes de o diálogo ser redesenhado */
 new MutationObserver(()=>{if(!$('toast'))document.body.append(toastEl)}).observe($('dlg'),{childList:true});const toastEl=$('toast');
 
-const volta1=()=>B&&!B.login&&vendo?`<div class="volta"><span>Talão de ${e(vendo.nome)}</span><button data-a="voltar">Todos os rifeiros</button></div>`:'';
+const volta1=()=>B&&!B.login&&vendo?`<div class="volta"><span>${vendo.id==='eu'?'Minhas rifas':'Talão de '+e(vendo.nome)}</span><button data-a="voltar">${vendo.porta?'Sair':'Voltar ao painel'}</button></div>`:'';
 function render(){
+  if(tela!=='app'||!R())veste(null);
   if(tela!=='app'){$('nav').hidden=true;$('pick').hidden=true;
     if(tela==='semrede'){$('main').innerHTML='<p>Sem conexão. Tentando de novo…</p>';return}
-    if(tela==='login'){$('head').innerHTML='<h1>Talão do rifeiro</h1>';$('main').innerHTML='<form class="entra" data-s="entrar" novalidate><h2>Entrar</h2><label for="lU">Usuário<input id="lU" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label for="lS">Senha<input id="lS" type="password" autocomplete="current-password"></label><p class="err" id="err" role="alert"></p><div class="row mt"><button class="p">Entrar</button></div><p class="s mt">Esqueceu a senha? Peça uma nova a quem te cadastrou.</p></form>'}
+    if(tela==='login'){$('head').innerHTML=`<h1>${ADM?'Painel do administrador':'Talão do rifeiro'}</h1>`;$('main').innerHTML='<form class="entra" data-s="entrar" novalidate><h2>'+(ADM?'Entrada do administrador':'Entrada do rifeiro')+'</h2><label for="lU">Usuário<input id="lU" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label for="lS">Senha<input id="lS" type="password" autocomplete="current-password"></label><p class="err" id="err" role="alert"></p><div class="row mt"><button class="p">Entrar</button></div>'+(ADM?'':'<p class="s mt">Esqueceu a senha? Peça uma nova a quem te cadastrou.</p>')+'</form>'}
+    if(tela==='portas'){$('head').innerHTML='<h1>Talão do rifeiro</h1>';$('main').innerHTML=`<div class="entra"><section><h2>Administrador</h2><p>Cadastra os rifeiros e controla o acesso de cada um.</p><div class="row mt"><button class="p" data-a="portaAdm">Entrar no painel</button></div></section><form data-s="portaRif" novalidate style="margin-top:28px;padding-top:22px;border-top:2px solid var(--ink)"><h2>Rifeiro</h2><p>Entra só nas próprias rifas.</p><label for="pU">Usuário do rifeiro<input id="pU" autocomplete="off" autocapitalize="none" spellcheck="false"></label><p class="err" id="err" role="alert"></p><div class="row mt"><button class="p">Entrar no talão</button></div></form><p class="s mt">Prévia só sua, sem senha. No sistema hospedado são dois endereços, cada um com o próprio usuário e senha.</p></div>`}
     if(tela==='senha'){$('head').innerHTML='<h1>Talão do rifeiro</h1>';$('main').innerHTML=`<form class="entra" data-s="senha" novalidate><h2>Escolha sua senha</h2><p>A senha atual é a provisória que você acabou de usar.</p>${fSenha()}<p class="err" id="err" role="alert"></p><div class="row mt"><button class="p">Salvar e entrar</button><button type="button" data-a="sair">Sair</button></div></form>`}
     if(tela==='admin')admin();return}
   if(!ready)return;const r=R();$('nav').hidden=!r;
   if(!r){$('pick').hidden=true;$('head').innerHTML=volta1()+'<h1>Talão do rifeiro</h1><p>Anote quem comprou, cobre com Pix e mande a foto dos números que sobraram.</p>'+(B.login?'<button data-a="sair" style="margin-top:10px">Sair</button>':'');
     if(!$('rN'))$('main').innerHTML=`<form data-s="rifa" novalidate><h2>Crie sua primeira rifa</h2>${fRifa()}${cfg().pix?'':'<h3 style="margin-top:22px">Para cobrar com Pix</h3>'+fPix()}<p class="err" id="err" role="alert"></p><div class="row mt"><button class="p">Criar rifa</button></div></form><p class="mt"><label class="btn" for="imp" style="margin:0">Abrir uma cópia de segurança</label><input id="imp" type="file" accept=".json,application/json" hidden></p>`;return}
   if(st.rid!==r.id||!st.lembrou){st.rid=r.id;st.lembrou=1;try{if(B.login)localStorage.setItem(LS('rid'),r.id)}catch{}}const c=conta(r),pc=n=>n/r.total*100+'%';
-  $('head').innerHTML=`${volta1()}<div class="top"><h1>${e(r.nome)}</h1>${rifas().length>1?'<button data-a="trocaRifa">Trocar</button>':''}</div><div class="figs"><div><b>${c.l}</b><span>livres de ${r.total}</span></div><div><b>${brl(c.p*r.preco)}</b><span>recebido</span></div><div><b>${brl(c.d*r.preco)}</b><span>a receber</span></div></div><div class="bar" role="img" aria-label="${c.p} pagos, ${c.d} devendo, ${c.l} livres"><i style="width:${pc(c.p)};background:var(--pago)"></i><i style="width:${pc(c.d)};background:var(--deve)"></i></div>`;
+  $('head').innerHTML=`${volta1()}<div class="top">${fotoDe(r)?`<img class="thumb" alt="" src="${e(fotoDe(r))}">`:''}<h1>${e(r.nome)}</h1>${rifas().length>1?'<button data-a="trocaRifa">Trocar</button>':''}</div><div class="figs"><div><b>${c.l}</b><span>livres de ${r.total}</span></div><div><b>${brl(c.p*r.preco)}</b><span>recebido</span></div><div><b>${brl(c.d*r.preco)}</b><span>a receber</span></div></div><div class="bar" role="img" aria-label="${c.p} pagos, ${c.d} devendo, ${c.l} livres"><i style="width:${pc(c.p)};background:var(--pago)"></i><i style="width:${pc(c.d)};background:var(--deve)"></i></div>`;
+  veste(r);
   const m=mapa(r);st.sel=st.sel.filter(n=>!m.has(n)&&n>=r.ini&&n<=fim(r));
   const a=document.activeElement,ai=$('main').contains(a)&&a.id,val=ai&&a.value,pos=ai&&a.selectionStart,rv=$('res')?.value;
   $('main').innerHTML=T[st.tab](r);
@@ -287,7 +301,7 @@ function render(){
   for(const b of $('nav').querySelectorAll('button'))b.dataset.v===st.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
   barra();if(st.tab==='foto')foto();hot()}
 function admin(){const v=equipe.filter(r=>r.ativo&&r.vence&&r.vence<hoje()).length,a=equipe.filter(r=>r.ativo).length-v,q=$('bR')?.value||'',foco=document.activeElement?.id==='bR';
-  $('head').innerHTML=`<div class="top"><h1>Rifeiros</h1><button class="p" data-a="novoRif">Novo rifeiro</button></div><div class="figs"><div><b>${a}</b><span>com acesso</span></div><div><b>${v}</b><span>vencidos</span></div><div><b>${equipe.length-a-v}</b><span>pausados</span></div></div>`;
+  $('head').innerHTML=`<div class="top"><h1>Rifeiros</h1><div class="row" style="flex:none">${B.login?'':'<button data-a="portas">Sair</button>'}<button class="p" data-a="novoRif">Novo rifeiro</button></div></div><div class="figs"><div><b>${a}</b><span>com acesso</span></div><div><b>${v}</b><span>vencidos</span></div><div><b>${equipe.length-a-v}</b><span>pausados</span></div></div>`;
   $('main').innerHTML=`${equipe.length>5?`<label for="bR" style="margin-top:0">Procurar rifeiro<input id="bR" type="search" autocomplete="off" value="${e(q)}"></label>`:''}<div id="lR">${listaRif(q)}</div>${B.login?'<section class="mt"><h2>Sua conta</h2><p>Você vê a situação de cada rifeiro, mas não os clientes dele.</p><div class="row mt"><button data-a="senha">Trocar senha</button><button data-a="sair">Sair</button></div></section>':'<p class="s mt">Esta é a prévia: aqui só você entra e abre o talão de cada rifeiro. Usuário e senha passam a valer quando o sistema estiver hospedado.</p>'}`;if(foco)$('bR')?.focus();hot()}
 function listaRif(q){q=sem(q).toLowerCase().trim();const l=equipe.filter(r=>!q||sem(r.nome+' '+r.login).toLowerCase().includes(q)),eu0=!B.login&&!q?`<div class="cli"><div class="hd"><h3>Minhas rifas</h3></div><div class="row mt"><button class="p" data-a="abrirRif" data-v="eu">Abrir talão</button></div></div>`:'';
   return eu0+(l.length?l.map(r=>{const[t,k]=situacao(r);return`<div class="cli"><div class="hd"><h3>${e(r.nome)}</h3><span class="tag ${k}">${t}</span></div><p class="s">${e(r.login)}${r.fone?' · '+e(r.fone):''}${B.login?`<br>${r.rifas} ${r.rifas===1?'rifa':'rifas'}, ${r.vendidos} ${r.vendidos===1?'número vendido':'números vendidos'} · ${r.acesso?'entrou em '+new Date(r.acesso).toLocaleDateString('pt-BR'):'ainda não entrou'}`:''}</p><div class="row mt">${B.login?'':`<button class="p" data-a="abrirRif" data-v="${e(r.id)}">Abrir talão</button>`}<button data-a="renova" data-v="${e(r.id)}">Mais 30 dias</button><button data-a="ficha" data-v="${e(r.id)}">Ficha</button></div></div>`}).join(''):`<p class="mt">${q?'Ninguém com esse nome.':'Nenhum rifeiro ainda. Toque em "Novo rifeiro" para cadastrar o primeiro.'}</p>`)}
@@ -296,29 +310,75 @@ function marca(){for(const b of $('grid').querySelectorAll('[data-a=sel]'))b.set
 function resultado(){const r=R(),t=$('res').value;if(!dig(t)){$('resT').textContent='';return}let d=dig(t);const w=String(r.total).length-1,dez=/^10+$/.test(r.total),corta=dez&&d.length>w&&+d>fim(r);if(corta)d=d.slice(-w);let n=+d;if(dez&&r.ini&&n===0)n=r.total;const v=mapa(r).get(n);
   $('resT').innerHTML=(corta?`Vale o final <b>${f(r,n)}</b>.<br>`:'')+(n<r.ini||n>fim(r)?'Esse número não existe nesta rifa.':v?`<span class="n" style="font-size:30px">${e(v.nome)}</span><br>${e(v.fone||'sem WhatsApp anotado')} <span class="tag ${v.pago?'pago':'deve'}">${v.pago?'pago':'não pagou'}</span>`:`O ${f(r,n)} não foi vendido.`)}
 
-/* ---------- foto ---------- */
+/* ---------- cartela ---------- */
+const CLASSICA={b:'#0d0c0a',a:'#f5b82e'};
+const mistura=(c,t,p)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*(1-p)+parseInt(t.slice(i,i+2),16)*p).toString(16).padStart(2,'0')).join('');
+const corDe=r=>/^#[0-9a-f]{6}$/.test(r.cor?.b)&&/^#[0-9a-f]{6}$/.test(r.cor?.a)?r.cor:CLASSICA;
+function veste(r){const h=document.querySelector('header'),c=r&&r.cor&&corDe(r);h.classList.toggle('v',!!c);c?h.style.setProperty('--b',c.b):h.style.removeProperty('--b');document.querySelector('meta[name=theme-color]').content=c?c.b:'#ffb3c4'}
+const hex=(h,s,l)=>{const a=s*Math.min(l,1-l),k=n=>{const t=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(t-3,9-t,1)))).toString(16).padStart(2,'0')};return'#'+k(0)+k(8)+k(4)};
+const abre=async u=>{const i=new Image;i.src=u;await i.decode();return i};
+/* cores tiradas da foto: matizes mais presentes viram fundo escuro e destaque claro */
+async function paletas(u){const i=await abre(u),c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,64,64);const d=x.getImageData(0,0,64,64).data,H=Array(24).fill(0);
+  for(let p=0;p<d.length;p+=4){const a=d[p]/255,g=d[p+1]/255,b=d[p+2]/255,M=Math.max(a,g,b),m=Math.min(a,g,b),q=M-m;if(q<.12)continue;let h=M===a?((g-b)/q+6)%6:M===g?(b-a)/q+2:(a-g)/q+4;H[Math.floor(h*4)%24]+=q*q}
+  const top=H.map((v,k)=>[v,k]).sort((a,b)=>b[0]-a[0]),o=[];if(top[0][0]<12)return[CLASSICA,{b:'#101010',a:'#e4e4e4'},{b:'#22070a',a:'#ff6a55'}];
+  const dist=(a,b)=>Math.min(Math.abs(a-b),24-Math.abs(a-b)),h1=top[0][1],t2=top.find(t=>t[0]>top[0][0]*.12&&dist(t[1],h1)>=3),g=k=>k*15+7;
+  const par=(f,a)=>({b:hex(g(f),.55,.09),a:hex(g(a),.92,.6)});o.push(par(h1,t2?t2[1]:h1));if(t2)o.push(par(t2[1],h1));o.push(par(h1,h1),{b:'#0b0b0b',a:hex(g(h1),.92,.6)},CLASSICA);
+  return o.filter((p,n)=>o.findIndex(q=>q.b===p.b&&q.a===p.a)===n)}
+async function reduz(fi){const u=URL.createObjectURL(fi);try{const i=await abre(u);let k=Math.min(1,1200/Math.max(i.naturalWidth,i.naturalHeight));
+  for(;;k*=.8){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);for(const q of[.85,.75,.62]){const d=c.toDataURL('image/jpeg',q);if(d.length<230000)return d}}}finally{URL.revokeObjectURL(u)}}
+let visu={},vv=0;
+function mostraFoto(){$('fI').src=fotoNova;$('fI').hidden=$('fT').hidden=!fotoNova}
+async function mudaVisual(){const my=++vv,r=R();visu.op=fotoNova?await paletas(fotoNova):[CLASSICA,{b:'#0a1030',a:'#58b4ff'},{b:'#22070a',a:'#ff6a55'},{b:'#04190f',a:'#5fdc8c'}];if(my!==vv||!$('vCor'))return;
+  $('vCor').innerHTML=visu.op.map((c,n)=>`<button type="button" data-a="cor" data-v="${n}" aria-label="Combinação ${n+1}" aria-pressed="${c.b===visu.cor.b&&c.a===visu.cor.a}"><i style="background:${c.b}"></i><i style="background:${c.a}"></i></button>`).join('');$('vPosL').hidden=$('vZL').hidden=!fotoNova;if(fotoNova&&document.activeElement!==$('vZ')){const i=await abre(fotoNova);if(!$('vZ'))return;$('vZ').value=zoomDe(visu,i)}
+  const cv=await desenha({...r,cor:visu.cor,pos:visu.pos,zoom:visu.zoom},fotoNova);if(my===vv&&$('vPre'))$('vPre').src=cv.toDataURL('image/jpeg',.7)}
+const zoomDe=(r,i)=>r.zoom??(i.naturalWidth/i.naturalHeight>.95?25:0);
+async function desenha(r,foto){
+  try{await Promise.all(['italic 800 40px "Barlow Condensed"','700 40px "Barlow Condensed"','700 30px Barlow','600 30px Barlow'].map(t=>document.fonts.load(t,'0aç')))}catch{}
+  const img=foto?await abre(foto).catch(()=>null):null,lg=logoOk()?await abre(logoOk()).catch(()=>null):null,mk=cfg().marca||{},c=corDe(r),q=conta(r),no=nomesOn(r);
+  const W=1080,cv=document.createElement('canvas'),x=cv.getContext('2d'),I=s=>`italic 800 ${s}px "Barlow Condensed","Arial Narrow",sans-serif`,B=s=>`700 ${s}px "Barlow Condensed","Arial Narrow",sans-serif`,T=s=>`700 ${s}px Barlow,sans-serif`;
+  const cols=r.total<=50?5:r.total<=100?10:r.total<=300?15:20,P=cols>10?40:58,gap=cols>10?7:9,cw=(W-2*P-gap*(cols-1))/cols,ch=cols===5?104:cols===10?cw:cw*.9,rows=Math.ceil(r.total/cols);
+  const cabe=(t,F,s,w)=>{x.font=F(s);while(s>18&&x.measureText(t).width>w)x.font=F(s-=2);return s};
+  const linhas=(t,F,s,w,max,eq)=>{for(;;s-=4){x.font=F(s);const o=[''];for(const p of t.split(/\s+/)){const k=(o.at(-1)+' '+p).trim();if(!o.at(-1)||x.measureText(k).width<=w)o[o.length-1]=k;else o.push(p)}if((o.length<=max&&o.every(l=>x.measureText(l).width<=w))||s<=26){if(o.length===2&&w>300&&!eq){let b={s,l:o};for(let k=w-20;k>w/2;k-=20){const n=linhas(t,F,s,k,99,1);if(n.l.length>2||n.s<s)break;b=n}return b}return{s,l:o.slice(0,max)}}}};
+  /* medidas da coluna de texto, de cima para baixo */
+  const cx=790,cw2=500,pr=linhas(r.nome,I,78,cw2-50,3),pl=[r.nome,r.p2,r.p3],extra=!!(r.p2||r.p3);
+  let d1='Data a definir',d2='';if(r.data){const[a,m,d]=r.data.split('-').map(Number),D=new Date(a,m-1,d);d1=String(d).padStart(2,'0')+'.'+D.toLocaleDateString('pt-BR',{month:'short'}).replace('.','').toUpperCase();d2=D.toLocaleDateString('pt-BR',{weekday:'long'}).replace(/^./,k=>k.toUpperCase())}
+  const rot={100:'Dezena',1000:'Centena'}[r.total]||'Cada número',yPr=48+(r.por?84:0)+140+(d2?62:0)+22,hPr=pr.l.length*pr.s*.98+34,yVal=yPr+hPr+24,hT=yVal+66+138,yEx=hT+14,hEx=extra?pl.filter(Boolean).length*62+12:0;
+  const hero=Math.max(hT+hEx+30,760);x.font=T(31);const av=r.obs?linhas(r.obs,T,31,W-2*P-90,2):null,hAv=av?av.l.length*38+34:0,ct=contatos(),yAv=hero+4,yCt=yAv+(av?hAv+16:0),yG=yCt+(ct.length?80:0)+4,yF=yG+rows*(ch+gap);
+  cv.width=W;cv.height=Math.ceil(yF+82);const H=cv.height;x.textBaseline='alphabetic';x.imageSmoothingQuality='high';
+  /* fundo: cor da foto com a própria foto desfocada por trás */
+  x.fillStyle=c.b;x.fillRect(0,0,W,H);
+  if(img){const t=document.createElement('canvas');t.width=18;t.height=32;const k=Math.max(18/img.naturalWidth,32/img.naturalHeight);t.getContext('2d').drawImage(img,(18-img.naturalWidth*k)/2,(32-img.naturalHeight*k)/2,img.naturalWidth*k,img.naturalHeight*k);{const d=t.getContext('2d').getImageData(0,0,18,32).data;let l=0;for(let i=0;i<d.length;i+=4)l+=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/255/576;x.globalAlpha=.3-.23*l}x.drawImage(t,0,0,W,H);x.globalAlpha=1;
+    const pw=690,ph=hero+20,o=document.createElement('canvas');o.width=pw;o.height=ph;const y=o.getContext('2d'),cob=Math.max(pw/img.naturalWidth,ph/img.naturalHeight),mn=pw/img.naturalWidth,z=mn+(cob*1.5-mn)*zoomDe(r,img)/100,w=img.naturalWidth*z,h=img.naturalHeight*z,p=(r.pos??50)/100,topo=h<ph-40?(ph-200-h)*.5:(ph-h)*p;y.drawImage(img,(pw-w)*p,topo,w,h);y.globalCompositeOperation='destination-out';
+    const pe=Math.min(ph,topo+h);for(const[a,b,e1,e2]of[[430,0,pw,0],[0,pe-Math.min(230,h*.35),0,pe],...(topo>0?[[0,topo+Math.min(90,h*.2),0,topo]]:[])]){const g=y.createLinearGradient(a,b,e1,e2);g.addColorStop(0,'#0000');g.addColorStop(1,'#000');y.fillStyle=g;y.fillRect(0,0,pw,ph)}x.drawImage(o,0,0)}
+  else{const g=x.createRadialGradient(270,330,30,270,330,620);g.addColorStop(0,c.a+'55');g.addColorStop(1,c.a+'00');x.fillStyle=g;x.fillRect(0,0,W,H)}
+  /* letra metálica na cor de destaque */
+  const cl=mistura(c.a,'#ffffff',.72),es=mistura(c.a,'#000000',.38),metal=(y,s)=>{const g=x.createLinearGradient(0,y-s*.74,0,y+s*.06);g.addColorStop(0,cl);g.addColorStop(.42,c.a);g.addColorStop(.55,es);g.addColorStop(.72,c.a);g.addColorStop(1,cl);return g};
+  const letra=(t,X,y,s,F=I)=>{x.font=F(s);x.lineJoin='round';x.lineWidth=Math.max(6,s*.13);x.strokeStyle=c.b;x.strokeText(t,X,y);x.fillStyle=metal(y,s);x.fillText(t,X,y)};
+  x.textAlign='center';let y=48;
+  if(r.por){const s=cabe(r.por,I,96,cw2-30);y+=74;letra(r.por,cx,y,s);y+=10}
+  {const s=cabe(d1,I,168,cw2-30);y+=122;letra(d1,cx,y,s);y+=18}
+  if(d2){const s=cabe(d2,I,62,cw2-60);y+=44;x.font=I(s);x.lineWidth=8;x.strokeStyle=c.b;x.strokeText(d2,cx,y);x.fillStyle='#fff';x.fillText(d2,cx,y)}
+  x.beginPath();x.roundRect(cx-cw2/2,yPr,cw2,hPr,12);x.fillStyle=c.b+'b8';x.fill();x.strokeStyle=c.a;x.lineWidth=4;x.stroke();
+  x.fillStyle='#fff';x.font=I(pr.s);pr.l.forEach((l,i)=>x.fillText(l,cx,yPr+17+pr.s*(.79+i*.98),cw2-40));
+  {x.font=I(56);const w=x.measureText(rot).width+76;x.fillStyle=c.a;x.beginPath();x.moveTo(cx-w/2+16,yVal);x.lineTo(cx+w/2,yVal);x.lineTo(cx+w/2-16,yVal+62);x.lineTo(cx-w/2,yVal+62);x.fill();x.fillStyle=c.b;x.fillText(rot,cx,yVal+49);const v=brl(r.preco),s=cabe(v,I,150,cw2);letra(v,cx,yVal+62+124,s)}
+  if(extra){const X=W-44-600;x.beginPath();x.roundRect(X,yEx,600,hEx,12);x.fillStyle=c.b+'d9';x.fill();x.strokeStyle=c.a;x.lineWidth=3;x.stroke();let k=0;
+    pl.forEach((t,i)=>{if(!t)return;const Y=yEx+6+62*k++;if(k>1){x.fillStyle=c.a+'66';x.fillRect(X+18,Y,564,2)}x.textAlign='left';x.fillStyle=c.a;x.font=B(38);x.fillText((i+1)+'º prêmio',X+22,Y+44);x.fillStyle='#fff';x.textAlign='right';cabe(t,B,42,390);x.fillText(t,X+578,Y+45)})}
+  /* marca do rifeiro */
+  {const lim=extra?W-44-600-20-44:460,base=hero-34,X=44+lim/2;let yb=base;x.textAlign='center';if(mk.nome){const s=cabe(mk.nome,I,lg?58:104,lim);letra(mk.nome,X,yb,s);yb-=s*.86}if(lg){const mh=img?190:330,k=Math.min(lim/lg.naturalWidth,mh/lg.naturalHeight),a=lg.naturalWidth*k,b=lg.naturalHeight*k;x.drawImage(lg,X-a/2,yb-b,a,b)}}
+  if(av){x.beginPath();x.roundRect(P,yAv,W-2*P,hAv,hAv/2);x.fillStyle=es;x.fill();x.fillStyle='#fff';x.font=T(av.s);av.l.forEach((l,i)=>x.fillText(l,W/2,yAv+17+30+i*38,W-2*P-60))}
+  if(ct.length){const s=Math.min(44,cabe(ct.join('      '),T,44,W-2*P-190)),ws=ct.map(t=>x.measureText(t).width),tot=ws.reduce((a,b)=>a+b+58,0)+(ct.length-1)*36;x.beginPath();x.roundRect((W-tot)/2-34,yCt,tot+68,66,33);x.fillStyle=c.b+'cc';x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();x.textAlign='left';let X=(W-tot)/2;
+    ct.forEach((t,i)=>{const Y=yCt+33;x.strokeStyle='#fff';x.fillStyle='#fff';x.lineWidth=4;x.beginPath();if(t[0]==='@'){x.roundRect(X+2,Y-19,38,38,10);x.stroke();x.beginPath();x.arc(X+21,Y,9,0,7);x.stroke();x.beginPath();x.arc(X+32,Y-11,2.6,0,7);x.fill()}
+      else{x.arc(X+21,Y-1,18,2.5,2.5+5.6);x.lineTo(X+3,Y+19);x.closePath();x.stroke();x.lineWidth=5;x.beginPath();x.arc(X+27,Y-7,13,1.75,2.95);x.stroke()}x.font=T(s);x.fillText(t,X+52,Y+s*.36);X+=ws[i]+58+36})}
+  /* números: livre em branco, vendido tapado */
+  const m=mapa(r);x.textAlign='center';const rd=cols>10?8:18;
+  for(let i=0;i<r.total;i++){const n=r.ini+i,v=m.get(n),px=P+(i%cols)*(cw+gap),py=yG+Math.floor(i/cols)*(ch+gap),X=px+cw/2;x.beginPath();x.roundRect(px,py,cw,ch,rd);x.fillStyle='#fff';x.fill();
+    if(v){const b=cols>10?4:9;x.beginPath();x.roundRect(px+b,py+b,cw-2*b,ch-2*b,Math.max(3,rd-b));const g=x.createLinearGradient(0,py,0,py+ch);g.addColorStop(0,mistura(c.b,'#ffffff',.2));g.addColorStop(.45,c.b);x.fillStyle=g;x.fill();
+      if(no){x.fillStyle='#fff';let t=v.nome.split(' ')[0];cabe(t,B,27,cw-24);x.fillText(t,X,py+ch/2+9,cw-20)}}
+    else{const fs=Math.min(ch*.74,cw*(larg(r)>3?.46:larg(r)>2?.62:.72));x.font=B(fs);x.fillStyle='#0b0b0b';x.fillText(f(r,n),X,py+ch/2+fs*.35)}}
+  x.textAlign='left';x.fillStyle=c.a;x.font=B(48);const td=q.l?`${q.l} ${q.l===1?'disponível':'disponíveis'}`:'Tudo vendido';x.fillText(td,P,yF+48);x.textAlign='right';x.fillStyle='#ffffffcc';x.font=`600 27px Barlow,sans-serif`;x.fillText('Atualizado em '+new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}),W-P,yF+45);
+  return cv}
 let blob=null,url=null,vez=0;
-async function foto(){
-  const my=++vez,r=R();if(!r)return;const mk=cfg().marca,lg=logoOk();let li=null;if(lg)try{li=new Image;li.src=lg;await li.decode()}catch{li=null}blob=null;try{await Promise.all([document.fonts.load('700 40px "Barlow Condensed"','0'),document.fonts.load('600 30px Barlow','a')])}catch{}
-  const W=1080,P=54,cv=document.createElement('canvas'),x=cv.getContext('2d'),cols=r.total<=50?5:r.total<=100?10:r.total<=300?15:20,gap=cols>10?6:10,cw=(W-2*P-gap*(cols-1))/cols,ch=cols===5?96:cols===10?Math.max(cw,92):cw*.86,rows=Math.ceil(r.total/cols);
-  const B=(s,w=700)=>`${w} ${s}px "Barlow Condensed","Arial Narrow",sans-serif`;
-  const quebra=(t,w)=>{const o=[''];for(const p of t.split(' ')){const k=(o.at(-1)+' '+p).trim();if(x.measureText(k).width<=w||!o.at(-1))o[o.length-1]=k;else o.push(p)}return o.slice(0,3)};
-  x.font=B(92);const LG=li?150:0,lw=W-2*P-(LG?LG+30:0),tl=quebra(r.nome,lw),c=conta(r),info=[brl(r.preco)+' cada número',r.data&&'Sorteio '+dbr(r.data)].filter(Boolean).join('   •   ');
-  const y0=70+tl.length*90+(r.obs?46:0)+76+44,H=Math.ceil(y0+rows*(ch+gap)+190+(mk?.nome||mk?.fone?64:0));cv.width=W;cv.height=H;
-  const pink='#ffb3c4',ink='#1b1f78';x.fillStyle=pink;x.fillRect(0,0,W,H);x.textBaseline='alphabetic';x.fillStyle=ink;x.font=B(92);
-  let y=70+66;for(const l of tl){x.fillText(l,P,y,lw);y+=90}y-=28;if(li){const k=Math.min(LG/li.naturalWidth,LG/li.naturalHeight),a=li.naturalWidth*k,b=li.naturalHeight*k;x.drawImage(li,W-P-a,40,a,b)}
-  x.font='600 40px Barlow,sans-serif';x.fillText(info,P,y,lw);y+=46;if(r.obs){x.font='500 32px Barlow,sans-serif';x.fillText(r.obs,P,y,W-2*P)}
-  const m=mapa(r);x.textAlign='center';
-  for(let i=0;i<r.total;i++){const n=r.ini+i,v=m.get(n),px=P+(i%cols)*(cw+gap),py=y0-20+Math.floor(i/cols)*(ch+gap),cx=px+cw/2;
-    x.beginPath();x.roundRect(px,py,cw,ch,cols>10?4:8);x.fillStyle=v?ink:'#fff';x.fill();
-    const fs=Math.min(ch*.62,cw*(r.total>300?.5:.56));x.font=B(fs);
-    const nm=v&&nomesOn(r);x.fillStyle=v?'#8d90d6':ink;x.fillText(f(r,n),cx,py+ch/2+fs*.34-(nm?ch*.14:0));
-    if(nm){x.font='600 21px Barlow,sans-serif';x.fillStyle='#fff';let t=v.nome.split(' ')[0];while(t.length>1&&x.measureText(t).width>cw-8)t=t.slice(0,-1);x.fillText(t,cx,py+ch-12)}
-    else if(v){x.strokeStyle='#ff6b88';x.lineWidth=cols>10?4:7;x.lineCap='round';x.beginPath();x.moveTo(px+cw*.18,py+ch*.8);x.lineTo(px+cw*.82,py+ch*.2);x.stroke()}}
-  x.textAlign='left';x.fillStyle=ink;x.font=B(64);const pe=H-92-(mk?.nome||mk?.fone?64:0);x.fillText(c.l?`${c.l} ${c.l===1?'número disponível':'números disponíveis'}`:'Todos os números vendidos',P,pe,W-2*P);
-  x.font='500 28px Barlow,sans-serif';x.fillText((nomesOn(r)?'Azul já foi.':'Azul riscado já foi.')+' Atualizado em '+new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}),P,pe+46);
-  if(mk?.nome||mk?.fone){x.font=B(46);x.fillText([mk.nome,mk.fone].filter(Boolean).join('   •   '),P,pe+110,W-2*P)}
-  const b=await new Promise(k=>cv.toBlob(k,'image/png'));if(my!==vez)return;blob=b;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);
+async function foto(){const my=++vez,r=R();blob=null;if(!r)return;const cv=await desenha(r,fotoDe(r)),b=await new Promise(k=>cv.toBlob(k,'image/png'));if(my!==vez)return;blob=b;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);
   for(const i of document.querySelectorAll('#img'))i.src=url;
   let ok=false;try{ok=!window.claude?.use&&navigator.canShare?.({files:[arq()]})}catch{}for(const s of document.querySelectorAll('#bShare'))s.hidden=!ok}
 const nomesOn=r=>st.nomes&&r.total<=100;
@@ -332,6 +392,7 @@ async function baixar(nome,data){
 
 /* ---------- ações ---------- */
 const A={
+visual(){sheet('visual')},async tiraFoto(){fotoNova='';mostraFoto();if($('vPre')){visu.cor=CLASSICA;await mudaVisual()}},cor(v){visu.cor=visu.op[+v];mudaVisual()},
 async sair(){await B.sair()},senha(){sheet('senha')},marca(){sheet('marca')},tiraLogo(){logoNova='';$('mI').hidden=true},
 trocaRifa(){sheet('trocaRifa')},abreRifa(v){st.rid=v;st.lembrou=0;st.sel=[];fecha();render()},
 novoRif(){sheet('rifeiro',null)},ficha(v){sheet('rifeiro',v)},apagarRif(v){sheet('apagarRif',v)},
@@ -339,7 +400,8 @@ async apagaRifJa(v){await B.apagar(v);fecha();await carregaRifeiros();render();t
 async renova(v){const x=equipe.find(x=>x.id===v),ate=mais30(x.vence);await B.mudar(v,{nome:x.nome,login:x.login,fone:x.fone,ativo:x.ativo,vence:ate});await carregaRifeiros();render();toast(x.nome+' tem acesso até '+dbr(ate)+'.')},
 async novaSenha(v){const x=equipe.find(x=>x.id===v),{senha}=await B.novaSenha(v);sheet('acesso',x,senha)},
 abrirRif(v){Object.assign(st,{rid:null,tab:'numeros',sel:[],busca:''});B.abrir(v==='eu'?{id:'eu',nome:'minhas rifas'}:equipe.find(x=>x.id===v));scrollTo(0,0)},
-async voltar(){B.solta?.();B.col=null;vendo=null;vazio();tela='admin';render();await carregaRifeiros();render();scrollTo(0,0)},
+portaAdm(){tela='admin';render()},portas(){tela='portas';render()},
+async voltar(){const p=vendo?.porta;B.solta?.();B.col=null;vendo=null;vazio();if(p){tela='portas';render();return}tela='admin';render();await carregaRifeiros();render();scrollTo(0,0)},
 tab(v){st.tab=v;render();scrollTo(0,0)},
 sel(v){v=+v;st.sel=st.sel.includes(v)?st.sel.filter(n=>n!==v):[...st.sel,v];$('dig').value=lista(R(),st.sel);$('digE').textContent='';marca()},
 limpa(){st.sel=[];render()},anota(){sheet('venda',null)},
@@ -355,30 +417,32 @@ foi(k){setTimeout(()=>{const r=R();mudar(r,r=>{for(const v of Object.values(r.ve
 copiaMsg(){copiar($('dlg').querySelector('pre').textContent,'Mensagem copiada.')},
 form(){sheet('form',R().id)},nova(){sheet('form',null)},pix(){sheet('pix')},msg(){sheet('msg')},msgPad(){$('mT').value=MSG},
 apagar(){sheet('apagar')},
-apagaJa(){const r=R();fecha();delete docs[r.id];st.rid=null;st.tab='numeros';st.sel=[];gravar(r.id);render();toast('Rifa apagada.',()=>{docs[r.id]=r;st.rid=r.id;gravar(r.id);render()})},
+apagaJa(){const r=R();fecha();const k='f-'+r.id,ft=docs[k];delete docs[r.id];if(ft){delete docs[k];gravar(k)}st.rid=null;st.tab='numeros';st.sel=[];gravar(r.id);render();toast('Rifa apagada.',()=>{docs[r.id]=r;if(ft){docs[k]=ft;gravar(k)}st.rid=r.id;gravar(r.id);render()})},
 async share(){if(!blob)return;try{await navigator.share({files:[arq()],text:R().nome})}catch(x){if(x.name!=='AbortError')toast('Não consegui abrir o compartilhamento.')}},
 async copiaFoto(){if(!blob)return;try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);toast('Foto copiada. É só colar no grupo.')}catch{toast('O navegador não deixou copiar. Segure o dedo na foto.')}},
 baixa(){if(blob)baixar(`rifa-${slug(R())}.png`,blob)},
-copiaLista(){const r=R(),m=mapa(r),l=[];for(let n=r.ini;n<=fim(r);n++)if(!m.has(n))l.push(n);copiar(`*${r.nome}*\n${brl(r.preco)} cada número${r.data?'\nSorteio: '+dbr(r.data):''}\n\nDisponíveis (${l.length}):\n${lista(r,l)}`,'Lista copiada.')},
+copiaLista(){const r=R(),m=mapa(r),l=[];for(let n=r.ini;n<=fim(r);n++)if(!m.has(n))l.push(n);copiar(`*${r.nome}*\n${brl(r.preco)} cada número${r.data?'\nSorteio: '+dbr(r.data):''}\n\nDisponíveis (${l.length}):\n${lista(r,l)}${cfg().marca?.nome?`\n\n${cfg().marca.nome}${contatos().map(x=>' · '+x).join('')}`:''}`,'Lista copiada.')},
 backup(){baixar('copia-das-rifas.json',JSON.stringify({talao:1,docs},null,1))}
 };
 const F={
+async visual(){const id=R().id;await salvaFoto({...R()});const r=docs[id];if(!r)return fecha();r.cor=visu.cor;r.pos=visu.pos;if(visu.zoom!=null)r.zoom=visu.zoom;else delete r.zoom;gravar(r.id);fecha();render();toast('Visual salvo.')},
+async portaRif(){const l=$('pU').value.trim().toLowerCase(),x=equipe.find(x=>x.login===l);if(!x)throw equipe.length?'Não achei esse usuário.':'Nenhum rifeiro cadastrado ainda. Entre como administrador e cadastre o primeiro.';const[t,k]=situacao(x);if(k==='deve')throw`Acesso ${t}. O administrador precisa liberar.`;Object.assign(st,{rid:null,tab:'numeros',sel:[],busca:''});B.abrir({...x,porta:1})},
 async entrar(){const u=await api('POST','entrar',{login:$('lU').value,senha:$('lS').value});await B.entrou(u);scrollTo(0,0)},
 async senha(){if($('sN').value!==$('sR').value)throw'As duas senhas novas estão diferentes.';const u=await api('POST','senha',{atual:$('sA').value,nova:$('sN').value});if(tela==='senha')await B.entrou(u);else{fecha();toast('Senha trocada.')}},
-marca(){const nome=$('mN').value.trim(),fone=$('mF').value.trim();cfg().marca=nome||fone||logoNova?{nome,fone,logo:logoNova||''}:null;gravar('cfg');fecha();render();toast('Marca salva.')},
+marca(){const nome=$('mN').value.trim(),fone=$('mF').value.trim(),ig=$('mG').value.trim().replace(/^@+/,''),insta=ig?'@'+ig:'';cfg().marca=nome||fone||insta||logoNova?{nome,fone,insta,logo:logoNova||''}:null;gravar('cfg');fecha();render();toast('Marca salva.')},
 async rifeiro(){const id=st.sheet[1],o={nome:$('fN').value.trim(),login:$('fL').value.trim().toLowerCase(),fone:$('fF').value.trim(),vence:$('fV').value,ativo:$('fA')?$('fA').checked:true};
   if(zap(o.fone)&&!/^\d{12,15}$/.test(zap(o.fone)))throw'O WhatsApp precisa do DDD e do número completo.';
   const j=id?await B.mudar(id,o):await B.criar(o);await carregaRifeiros();render();if(j?.senha)sheet('acesso',o,j.senha);else{fecha();toast(id?'Ficha salva.':'Rifeiro cadastrado.')}},
-rifa(form){const id=form.closest('dialog')?st.sheet[1]:null,old=docs[id];const nome=$('rN').value.trim(),preco=cents($('rP').value),total=+$('rQ').value,ini=+$('rI').value;
+async rifa(form){const id=form.closest('dialog')?st.sheet[1]:null,old=docs[id];const nome=$('rN').value.trim(),preco=cents($('rP').value),total=+$('rQ').value,ini=$('rI').value==='0'?0:1,zero=$('rI').value==='z';
   if(!nome)throw'Escreva o prêmio ou o nome da rifa.';if(!preco)throw'Coloque o valor de cada número.';
   if(old&&Object.values(old.vendas).some(v=>v.nums.some(n=>n<ini||n>ini+total-1)))throw'Já existe número vendido fora dessa faixa. Libere ele antes de mudar a quantidade ou o começo.';
   let px=null;if($('pxC')?.value.trim())px=lePix();
   if(px){cfg().pix=px;gravar('cfg')}
-  const nova={...(old||{id:'r'+uid(),criada:Date.now(),vendas:{}}),nome,preco,total,ini,data:$('rD').value,obs:$('rO').value.trim()};
-  docs[nova.id]=nova;st.rid=nova.id;if(!old){st.sel=[];st.tab='numeros'}gravar(nova.id);fecha();render()},
+  const nova={...(old||{id:'r'+uid(),criada:Date.now(),vendas:{}}),nome,preco,total,ini,zero,data:$('rD').value,obs:$('rO').value.trim(),por:$('rS').value.trim(),p2:$('r2').value.trim(),p3:$('r3').value.trim()};
+  await salvaFoto(nova);if(old)nova.vendas=docs[id]?.vendas||nova.vendas;docs[nova.id]=nova;st.rid=nova.id;if(!old){st.sel=[];st.tab='numeros'}gravar(nova.id);fecha();render()},
 pix(){cfg().pix=lePix();gravar('cfg');fecha();render();toast('Pix salvo.')},
 msg(){cfg().msg=$('mT').value.trim()||MSG;gravar('cfg');fecha();toast('Mensagem salva.')},
-venda(){const r=R(),id=st.sheet[1];if(!r||(id&&!r.vendas[id])){fecha();return toast('Essa anotação foi apagada em outro aparelho.')}const nome=$('vN').value.trim(),fone=$('vF').value.trim(),nums=ler($('vS').value),m=mapa(r),z=zap(fone);
+venda(){const r=R(),id=st.sheet[1];if(!r||(id&&!r.vendas[id])){fecha();return toast('Essa anotação foi apagada em outro aparelho.')}const nome=$('vN').value.trim(),fone=$('vF').value.trim(),nums=ler($('vS').value,r),m=mapa(r),z=zap(fone);
   if(!nome)throw'Escreva o nome do cliente.';if(!nums.length)throw'Coloque pelo menos um número.';if(z&&!/^\d{12,15}$/.test(z))throw'O WhatsApp precisa do DDD e do número completo.';
   const fora=nums.filter(n=>n<r.ini||n>fim(r));if(fora.length)throw'Não existe nesta rifa: '+lista(r,fora);
   const ja=nums.filter(n=>m.has(n)&&m.get(n).id!==id);if(ja.length)throw'Já vendido: '+ja.map(n=>f(r,n)+' ('+m.get(n).nome+')').join(', ');
@@ -389,19 +453,22 @@ document.addEventListener('click',x=>{const b=x.target.closest('[data-a]');if(!b
 document.addEventListener('submit',async x=>{x.preventDefault();const s=x.target.dataset.s;if(!F[s]||x.target.ocupado)return;const er=x.target.querySelector('#err');er.textContent='';x.target.ocupado=true;try{await F[s](x.target)}catch(m){er.textContent=typeof m==='string'?m:m?.msg||'Não deu certo. Tente de novo.';if(!er.isConnected&&$('err'))$('err').textContent=er.textContent;er.scrollIntoView({block:'nearest'});if(m instanceof Error)console.error(m)}finally{x.target.ocupado=false}});
 document.addEventListener('keydown',x=>{if(x.key==='Enter'&&x.target.id==='dig'&&st.sel.length){x.preventDefault();A.anota()}});
 document.addEventListener('input',x=>{const t=x.target,r=R();
+  if(t.id==='vZ'){visu.zoom=+t.value;mudaVisual()}
+  if(t.id==='vPos'){visu.pos=+t.value;mudaVisual()}
   if(t.id==='bR')$('lR').innerHTML=listaRif(t.value);
   if(t.id==='busca'){st.busca=t.value;$('lista').innerHTML=T.lista(r)}
   if(t.id==='res')resultado();if(t.id==='vS')total();
   if(t.id==='vN'&&!$('vF').value){const c=clientes(r).find(c=>c.nome===t.value);if(c)$('vF').value=c.fone}
-  if(t.id==='dig'){const m=mapa(r),q=ler(t.value),ok=q.filter(n=>n>=r.ini&&n<=fim(r)&&!m.has(n));st.sel=ok;const ja=q.filter(n=>m.has(n));const fo=q.filter(n=>n<r.ini||n>fim(r));$('digE').textContent=[ja.length&&'Já vendido: '+lista(r,ja),fo.length&&'Não existe: '+fo.join(', ')].filter(Boolean).join('. ');marca()}
+  if(t.id==='dig'){const m=mapa(r),q=ler(t.value,r),ok=q.filter(n=>n>=r.ini&&n<=fim(r)&&!m.has(n));st.sel=ok;const ja=q.filter(n=>m.has(n));const fo=q.filter(n=>n<r.ini||n>fim(r));$('digE').textContent=[ja.length&&'Já vendido: '+lista(r,ja),fo.length&&'Não existe: '+fo.join(', ')].filter(Boolean).join('. ');marca()}
   hot()});
 document.addEventListener('change',async x=>{const t=x.target;
   if(t.id==='nomes'){st.nomes=t.checked;foto()}
+  if(t.id==='fE'&&t.files[0]){const fi=t.files[0];t.value='';try{fotoNova=await reduz(fi);mostraFoto();if($('vPre')){visu.cor=(await paletas(fotoNova))[0];visu.pos=50;visu.zoom=undefined;$('vPos').value=50;await mudaVisual()}}catch{$('err').textContent='Não consegui abrir essa foto. Tente uma JPG ou PNG.'}}
   if(t.id==='mL'&&t.files[0]){try{const i=new Image,u=URL.createObjectURL(t.files[0]);i.src=u;await i.decode();const k=Math.min(1,300/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);let d=c.toDataURL('image/webp',.85);if(d.length>120000)d=c.toDataURL('image/jpeg',.7);logoNova=d;$('mI').src=d;$('mI').hidden=false}catch{$('err').textContent='Não consegui abrir essa imagem. Tente uma foto JPG ou PNG.'}t.value=''}
   if(t.id==='imp'&&t.files[0]){try{const fi=t.files[0],j=JSON.parse(await fi.text());t.value='';if(j.talao!==1)throw 0;let q=0,ult;
       for(const d of Object.values(j.docs)){if(!d?.vendas)continue;
-        const n={id:'r'+uid(),criada:+d.criada||Date.now(),nome:String(d.nome),preco:+d.preco||0,total:Math.min(1000,+d.total||100),ini:d.ini?1:0,data:/^\d{4}-\d\d-\d\d$/.test(d.data)?d.data:'',obs:String(d.obs||''),vendas:{}};
-        for(const v of Object.values(d.vendas))n.vendas[uid()]={nome:String(v.nome),fone:String(v.fone||''),nums:v.nums.map(Number),pago:!!v.pago,ts:+v.ts||Date.now(),cob:+v.cob||0};
+        const n={id:'r'+uid(),criada:+d.criada||Date.now(),nome:String(d.nome),preco:+d.preco||0,total:Math.min(1000,+d.total||100),ini:d.ini?1:0,zero:!!d.zero,por:String(d.por||''),p2:String(d.p2||''),p3:String(d.p3||''),data:/^\d{4}-\d\d-\d\d$/.test(d.data)?d.data:'',obs:String(d.obs||''),vendas:{}};
+        if(/^#[0-9a-f]{6}$/.test(d.cor?.b)&&/^#[0-9a-f]{6}$/.test(d.cor?.a))n.cor={b:d.cor.b,a:d.cor.a};if(Number.isFinite(d.zoom))n.zoom=Math.min(100,Math.max(0,d.zoom));n.pos=Math.min(100,Math.max(0,+(d.pos??50)||0));const ft=j.docs['f-'+d.id];if(ft&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(ft.foto)){docs['f-'+n.id]={foto:ft.foto};gravar('f-'+n.id)}for(const v of Object.values(d.vendas))n.vendas[uid()]={nome:String(v.nome),fone:String(v.fone||''),nums:v.nums.map(Number),pago:!!v.pago,ts:+v.ts||Date.now(),cob:+v.cob||0};
         docs[n.id]=n;gravar(n.id);ult=n.id;q++}
       if(!cfg().pix&&j.docs.cfg?.pix){docs.cfg=j.docs.cfg;gravar('cfg')}
       if(ult)st.rid=ult;render();toast(q+(q===1?' rifa aberta da cópia.':' rifas abertas da cópia.'))}catch{toast('Esse arquivo não é uma cópia deste aplicativo.')}}
@@ -409,11 +476,11 @@ document.addEventListener('change',async x=>{const t=x.target;
 
 /* ---------- não perder o que estava digitado quando sai versão nova ---------- */
 const campos=()=>[...document.querySelectorAll('input,select,textarea')].filter(i=>i.id&&i.type!=='file'&&i.type!=='password').map(i=>[i.id,i.type==='checkbox'?i.checked:i.value]);
-function hot(){window.claude?.hot?.snapshot?.(()=>({st,vendo,c:campos()}))}
+function hot(){window.claude?.hot?.snapshot?.(()=>({st,vendo,tela,c:campos()}))}
 let volta=null;
 function restaura(){if(!volta?.st)return;const s=volta.st.sheet;Object.assign(st,volta.st,{sheet:null});render();if(s)sheet(...s);for(const[i,v]of volta.c||[]){const el=$(i);if(el)el.type==='checkbox'?el.checked=v:el.value=v}volta=null}
 const go=d=>{volta=d;B=window.claude?.use?Previa:Servidor;B.iniciar()};
 window.claude?.hot?.ready?window.claude.hot.ready(go):go(null);
-if(!window.claude&&location.protocol==='https:'){document.head.append(Object.assign(document.createElement('link'),{rel:'manifest',href:'manifest.webmanifest'}));navigator.serviceWorker?.register('sw.js').catch(()=>{});navigator.storage?.persist?.()}
+if(!window.claude&&!ADM&&location.protocol==='https:'){document.head.append(Object.assign(document.createElement('link'),{rel:'manifest',href:'manifest.webmanifest'}));navigator.serviceWorker?.register('sw.js').catch(()=>{});navigator.storage?.persist?.()}
 }
 </script></body></html>
