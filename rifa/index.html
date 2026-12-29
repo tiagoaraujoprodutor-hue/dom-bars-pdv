@@ -9,7 +9,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#11132f);--ink:light-dark(#1b1f78,#eef0ff);--soft:light-dark(#5a5d8f,#b3b7e0);--band:light-dark(#ffb3c4,#56203a);--line:light-dark(#c9cbe6,#3a3e73);--pago:light-dark(#1b1f78,#8f9bff);--pagoT:light-dark(#fff,#11132f);--deve:#ffd60a;--deveT:#1b1f78;--field:light-dark(#fff,#1a1d45);--red:light-dark(#c4122f,#ff8a9c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}html:has(dialog[open]){overflow:hidden}html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}html:has(dialog[open]){overflow:hidden}html{scroll-padding-top:150px}
 h1,h2,h3,p{margin:0}h1,h2,h3,.n{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05}
 h1{font-size:clamp(25px,6.6vw,34px);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}h2{font-size:27px}h3{font-size:21px}
 .w{max-width:900px;margin:auto;padding-inline:16px}
@@ -54,6 +54,24 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--fi
 #toast{position:fixed;inset:10px 16px auto;width:auto;max-width:560px;height:fit-content;margin:0 auto;box-shadow:0 4px 18px #0005;background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;z-index:9}
 #toast:not(:popover-open){display:none}#toast button{border-color:currentColor}
 section+section{margin-top:28px;padding-top:22px;border-top:2px solid var(--ink)}
+/* Vidro: só nas barras (abas, Anotar, topo das janelas) e nos botões. Cartela, listas e campos ficam sólidos.
+   O desfoque fica só nas barras, onde passa conteúdo por trás; em cada botão ele pesaria sem aparecer. */
+:root{--brilho:light-dark(#ffffffd9,#ffffff4d);--sombra:light-dark(#1b1f7829,#00000080);--vidro:color-mix(in srgb,var(--bg) 66%,transparent)}
+#topo{background:none;padding-top:8px;pointer-events:none}#topo .w{pointer-events:auto;width:calc(100% - 20px);border-radius:29px;border:1px solid var(--brilho);background:var(--vidro);-webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);box-shadow:inset 0 1px 1px var(--brilho),inset 0 -1px 1px var(--sombra),0 6px 20px var(--sombra)}
+nav{border:0}nav .w{padding:4px}#topo nav button{border-radius:25px;box-shadow:none;background:none}#topo nav [aria-current=page]{background:color-mix(in srgb,var(--ink) 88%,transparent);box-shadow:inset 0 1px 1px #ffffff59,0 2px 6px var(--sombra)}
+#pick,#pick.on{border:0;background:none;padding-top:6px}#pick .w{padding:5px 6px 5px 18px}#pick.on .w{background:color-mix(in srgb,var(--deve) 80%,transparent)}
+button,.btn{border:1px solid color-mix(in srgb,var(--ink) 34%,transparent);border-radius:23px;background:linear-gradient(color-mix(in srgb,var(--ink) 3%,transparent),color-mix(in srgb,var(--ink) 11%,transparent));box-shadow:inset 0 1px 1px var(--brilho),inset 0 -1px 2px var(--sombra),0 2px 7px var(--sombra);transition:transform .12s}
+button:active:not(:disabled),.btn:active{transform:scale(.97)}
+.p,.chips [aria-pressed=true],#pick.on .p{background:linear-gradient(color-mix(in srgb,var(--ink) 80%,var(--bg)),var(--ink));color:var(--bg);border-color:transparent;box-shadow:inset 0 1px 1px #ffffff73,inset 0 -1px 2px #0003,0 3px 9px var(--sombra)}
+#pick.on .p{background:linear-gradient(#4145a0,var(--deveT));color:#fff}
+.y{background:linear-gradient(#ffe45c,var(--deve));border-color:transparent}.d{border-color:color-mix(in srgb,var(--red) 55%,transparent);background:linear-gradient(color-mix(in srgb,var(--red) 4%,transparent),color-mix(in srgb,var(--red) 14%,transparent))}
+header.v{--brilho:#ffffff66;--sombra:#0006}header button{background:linear-gradient(#ffffff40,#ffffff1a)}header .p{background:linear-gradient(color-mix(in srgb,var(--ink) 80%,var(--bg)),var(--ink))}
+dialog form>.hd{background:var(--vidro);-webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8)}
+#toast button{background:#ffffff1f;box-shadow:inset 0 1px 1px #ffffff59}
+#grid button,.cores button{border-width:2px;border-radius:6px;box-shadow:none;background:none}#grid button{border-color:var(--line)}#grid .deve{background:var(--deve);border-color:var(--deve)}#grid .pago{background:var(--pago);border-color:var(--pago)}#grid [aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+@media(prefers-reduced-transparency:reduce){:root{--vidro:var(--bg)}#pick.on .w{background:var(--deve)}#topo .w,dialog form>.hd{-webkit-backdrop-filter:none;backdrop-filter:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--vidro:var(--bg)}#pick.on .w{background:var(--deve)}}
+@media(prefers-reduced-motion:reduce){button,.btn{transition:none}}
 [hidden]{display:none!important}
 </style></head><body>
 <div id="pend" role="status" hidden><div class="w"></div></div><header><div class="w" id="head"><h1>Talão do rifeiro</h1></div></header>
